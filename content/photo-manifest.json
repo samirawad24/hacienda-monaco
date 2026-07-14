@@ -1,0 +1,302 @@
+[
+  {
+    "category": "alojamiento",
+    "title": "Baño 2",
+    "file": "images/alojamiento/bano-2.webp",
+    "bytes": 53036
+  },
+  {
+    "category": "alojamiento",
+    "title": "Baño Cuarto",
+    "file": "images/alojamiento/bano-cuarto.webp",
+    "bytes": 71090
+  },
+  {
+    "category": "alojamiento",
+    "title": "Baños Social",
+    "file": "images/alojamiento/banos-social.webp",
+    "bytes": 143186
+  },
+  {
+    "category": "alojamiento",
+    "title": "Cama Doble 2",
+    "file": "images/alojamiento/cama-doble-2.webp",
+    "bytes": 79482
+  },
+  {
+    "category": "alojamiento",
+    "title": "Cocina",
+    "file": "images/alojamiento/cocina.webp",
+    "bytes": 98080
+  },
+  {
+    "category": "alojamiento",
+    "title": "Comedor",
+    "file": "images/alojamiento/comedor.webp",
+    "bytes": 149732
+  },
+  {
+    "category": "alojamiento",
+    "title": "Corredor 2",
+    "file": "images/alojamiento/corredor-2.webp",
+    "bytes": 135504
+  },
+  {
+    "category": "alojamiento",
+    "title": "Corredor 3",
+    "file": "images/alojamiento/corredor-3.webp",
+    "bytes": 130328
+  },
+  {
+    "category": "alojamiento",
+    "title": "Corredor 4",
+    "file": "images/alojamiento/corredor-4.webp",
+    "bytes": 128574
+  },
+  {
+    "category": "alojamiento",
+    "title": "Corredor Billar",
+    "file": "images/alojamiento/corredor-billar.webp",
+    "bytes": 111732
+  },
+  {
+    "category": "alojamiento",
+    "title": "Corredor Piscina",
+    "file": "images/alojamiento/corredor-piscina.webp",
+    "bytes": 158112
+  },
+  {
+    "category": "alojamiento",
+    "title": "Corredor",
+    "file": "images/alojamiento/corredor.webp",
+    "bytes": 160592
+  },
+  {
+    "category": "alojamiento",
+    "title": "Cuarto 2 Camas",
+    "file": "images/alojamiento/cuarto-2-camas.webp",
+    "bytes": 43680
+  },
+  {
+    "category": "alojamiento",
+    "title": "Cuarto Cama Doble",
+    "file": "images/alojamiento/cuarto-cama-doble.webp",
+    "bytes": 61956
+  },
+  {
+    "category": "alojamiento",
+    "title": "Cuarto",
+    "file": "images/alojamiento/cuarto.webp",
+    "bytes": 78820
+  },
+  {
+    "category": "alojamiento",
+    "title": "Piscina 2",
+    "file": "images/alojamiento/piscina-2.webp",
+    "bytes": 251190
+  },
+  {
+    "category": "alojamiento",
+    "title": "Piscina 3",
+    "file": "images/alojamiento/piscina-3.webp",
+    "bytes": 107326
+  },
+  {
+    "category": "alojamiento",
+    "title": "Piscina",
+    "file": "images/alojamiento/piscina.webp",
+    "bytes": 294762
+  },
+  {
+    "category": "eventos",
+    "title": "Comida 2",
+    "file": "images/eventos/comida-2.webp",
+    "bytes": 251660
+  },
+  {
+    "category": "eventos",
+    "title": "Comida",
+    "file": "images/eventos/comida.webp",
+    "bytes": 214400
+  },
+  {
+    "category": "eventos",
+    "title": "Cumpleaños",
+    "file": "images/eventos/cumpleanos.webp",
+    "bytes": 85928
+  },
+  {
+    "category": "eventos",
+    "title": "Cursos",
+    "file": "images/eventos/cursos.webp",
+    "bytes": 432946
+  },
+  {
+    "category": "eventos",
+    "title": "Integracion",
+    "file": "images/eventos/integracion.webp",
+    "bytes": 404652
+  },
+  {
+    "category": "eventos",
+    "title": "Musica",
+    "file": "images/eventos/musica.webp",
+    "bytes": 354728
+  },
+  {
+    "category": "pasadia",
+    "title": "Alcaraban",
+    "file": "images/pasadia/alcaraban.webp",
+    "bytes": 51338
+  },
+  {
+    "category": "pasadia",
+    "title": "Atardecer 2",
+    "file": "images/pasadia/atardecer-2.webp",
+    "bytes": 98152
+  },
+  {
+    "category": "pasadia",
+    "title": "Atardecer",
+    "file": "images/pasadia/atardecer.webp",
+    "bytes": 104218
+  },
+  {
+    "category": "pasadia",
+    "title": "Avistamiento 2",
+    "file": "images/pasadia/avistamiento-2.webp",
+    "bytes": 436390
+  },
+  {
+    "category": "pasadia",
+    "title": "Avistamiento",
+    "file": "images/pasadia/avistamiento.webp",
+    "bytes": 315464
+  },
+  {
+    "category": "pasadia",
+    "title": "Barranquero",
+    "file": "images/pasadia/barranquero.webp",
+    "bytes": 63482
+  },
+  {
+    "category": "pasadia",
+    "title": "Caminatas",
+    "file": "images/pasadia/caminatas.webp",
+    "bytes": 350398
+  },
+  {
+    "category": "pasadia",
+    "title": "Canario 2",
+    "file": "images/pasadia/canario-2.webp",
+    "bytes": 127138
+  },
+  {
+    "category": "pasadia",
+    "title": "Canario",
+    "file": "images/pasadia/canario.webp",
+    "bytes": 38934
+  },
+  {
+    "category": "pasadia",
+    "title": "Carpintero",
+    "file": "images/pasadia/carpintero.webp",
+    "bytes": 19846
+  },
+  {
+    "category": "pasadia",
+    "title": "Flores",
+    "file": "images/pasadia/flores.webp",
+    "bytes": 161324
+  },
+  {
+    "category": "pasadia",
+    "title": "Grupo Jardin",
+    "file": "images/pasadia/grupo-jardin.webp",
+    "bytes": 157580
+  },
+  {
+    "category": "pasadia",
+    "title": "Guacamaya",
+    "file": "images/pasadia/guacamaya.webp",
+    "bytes": 119310
+  },
+  {
+    "category": "pasadia",
+    "title": "Liberal",
+    "file": "images/pasadia/liberal.webp",
+    "bytes": 117424
+  },
+  {
+    "category": "pasadia",
+    "title": "Lorito",
+    "file": "images/pasadia/lorito.webp",
+    "bytes": 105734
+  },
+  {
+    "category": "pasadia",
+    "title": "Museo 1",
+    "file": "images/pasadia/museo-1.webp",
+    "bytes": 235316
+  },
+  {
+    "category": "pasadia",
+    "title": "Museo 2",
+    "file": "images/pasadia/museo-2.webp",
+    "bytes": 337610
+  },
+  {
+    "category": "pasadia",
+    "title": "Museo 3",
+    "file": "images/pasadia/museo-3.webp",
+    "bytes": 358554
+  },
+  {
+    "category": "hero",
+    "title": "vista-monaco",
+    "file": "images/hero/vista-monaco.webp",
+    "bytes": 179294
+  },
+  {
+    "category": "hero",
+    "title": "hero-background",
+    "file": "images/hero/hero-background.webp",
+    "bytes": 486432
+  },
+  {
+    "category": "hero",
+    "title": "alojamiento",
+    "file": "images/hero/alojamiento.webp",
+    "bytes": 240382
+  },
+  {
+    "category": "hero",
+    "title": "alojamiento-b",
+    "file": "images/hero/alojamiento-b.webp",
+    "bytes": 240382
+  },
+  {
+    "category": "hero",
+    "title": "pasadia",
+    "file": "images/hero/pasadia.webp",
+    "bytes": 211654
+  },
+  {
+    "category": "hero",
+    "title": "eventos",
+    "file": "images/hero/eventos.webp",
+    "bytes": 251660
+  },
+  {
+    "category": "hero",
+    "title": "museo",
+    "file": "images/hero/museo.webp",
+    "bytes": 138190
+  },
+  {
+    "category": "hero",
+    "title": "museo-b",
+    "file": "images/hero/museo-b.webp",
+    "bytes": 138190
+  }
+]
