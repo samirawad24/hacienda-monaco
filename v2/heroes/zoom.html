@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hero A: zoom · Hacienda Mónaco</title>
+<link rel="preload" href="../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+body { timeline-scope: --zoom; }
+.nav { color: var(--ink); }
+.zoom { height: 280vh; view-timeline: --zoom block; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: clip; display: grid; place-items: center; }
+.frame { position: absolute; inset: 0; overflow: hidden; background: var(--ink); transform: scale(0.4, 0.5); border-radius: 18px; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.6s var(--ease); }
+.frame img.on { opacity: 1; }
+.frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in oklab, var(--night) 45%, transparent) 0%, transparent 18%, transparent 40%, color-mix(in oklab, var(--night) 70%, transparent)); opacity: 0; }
+.name { position: relative; z-index: 2; display: grid; justify-items: center; text-align: center; line-height: 0.8; color: var(--ink); pointer-events: none; }
+.name small { font-size: clamp(1.2rem, 2.4vw, 2.2rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.3em; }
+.name span { font-size: clamp(5rem, 21vw, 19rem); font-weight: 700; letter-spacing: -0.065em; }
+.end { position: absolute; z-index: 3; left: 0; right: 0; bottom: 32px; display: grid; gap: 20px; opacity: 0; }
+.end p { color: var(--chalk); font-size: clamp(1.25rem, 2vw, 1.75rem); max-width: 30ch; letter-spacing: -0.02em; }
+.hint { position: absolute; z-index: 2; top: calc(50% + 28vh); left: 0; right: 0; text-align: center; font-size: 1rem; color: var(--ink-2); }
+
+@supports (animation-timeline: view()) {
+  .frame, .frame::after, .name, .end, .hint { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --zoom; animation-range: contain 0% contain 70%; }
+  .frame { animation-name: grow; }
+  .nav .wordmark, .nav .links { animation: navlight linear both; animation-timeline: --zoom; animation-range: contain 35% contain 60%; }
+  @keyframes navlight { to { color: var(--chalk); } }
+  .frame::after { animation-name: fadein; }
+  .name { animation-name: name; }
+  .end { animation-name: rise; animation-range: contain 55% contain 80%; }
+  .hint { animation-name: fadeout; animation-range: contain 0% contain 15%; }
+  @keyframes grow { to { transform: none; border-radius: 0; } }
+  @keyframes fadein { to { opacity: 1; } }
+  @keyframes fadeout { to { opacity: 0; } }
+  @keyframes name { 60% { color: var(--chalk); } to { color: var(--chalk); transform: translateY(-14svh) scale(0.82); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+}
+@supports not (animation-timeline: view()) {
+  .zoom { height: auto; }
+  .nav .wordmark, .nav .links { color: var(--chalk); }
+  .frame { transform: none; border-radius: 0; }
+  .frame::after { opacity: 1; }
+  .name { color: var(--chalk); transform: translateY(-14svh); }
+  .end { opacity: 1; }
+  .hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zoom { height: auto; }
+  .nav .wordmark, .nav .links { color: var(--chalk); }
+  .frame { transform: none; border-radius: 0; }
+  .frame::after { opacity: 1; }
+  .name { color: var(--chalk); transform: translateY(-14svh); }
+  .end { opacity: 1; }
+  .hint { display: none; }
+}
+@media (max-width: 60rem) {
+  .frame { transform: scale(0.7, 0.45); }
+  .name span { font-size: 27vw; }
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-row">
+  <a class="wordmark" href="#">Hacienda Mónaco</a>
+  <nav class="links" aria-label="Principal"><a href="#">Alojamiento</a><a href="#">Experiencias</a><a href="#">Eventos</a><a href="#">Galería</a><a href="#">Nosotros</a></nav>
+  <a class="btn" href="#">Reservar</a>
+</div></header>
+<main>
+<section class="zoom" aria-labelledby="h">
+  <div class="stage">
+    <div class="frame" aria-hidden="true">
+      <img class="on" src="../img/m-casa-piscina-1600.webp" alt="">
+      <img src="../img/piscina-palmas-1440.webp" alt="" style="object-position:50% 62%">
+      <img src="../img/corredor-mecedoras-2-1440.webp" alt="" style="object-position:50% 60%">
+      <img src="../img/glorieta-vista-1440.webp" alt="">
+    </div>
+    <h1 id="h" class="name"><small>Hacienda</small><span>Mónaco</span></h1>
+    <p class="hint">Antigua finca cafetera, a 10 km de Pereira</p>
+    <div class="end wrap">
+      <p>Una finca cafetera a 10 km de Pereira, toda para tu grupo.</p>
+      <div class="book">
+        <label>Plan<span class="fake">Finca completa</span></label>
+        <label>Llegada<span class="fake">vie, 15 ene</span></label>
+        <label>Salida<span class="fake">dom, 17 ene</span></label>
+        <label>Personas<span class="fake">12</span></label>
+        <a class="btn" href="#">Reservar por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="after"><h2>Una finca cafetera de más de 100 años.</h2><p>Aquí sigue la página: quiénes somos, alojamiento, experiencias, eventos, galería y reservas.</p></section>
+</main>
+<nav class="switch" aria-label="Opciones de portada"><a href="zoom.html" aria-current="page">A: Zoom</a><a href="arch.html">B: Arco</a></nav>
+<script>
+const imgs=[...document.querySelectorAll('.frame img')];let i=0;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{imgs[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on')},5000);
+</script>
+</body>
+</html>

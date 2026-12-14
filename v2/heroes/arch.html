@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hero B: arco · Hacienda Mónaco</title>
+<link rel="preload" href="../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+.nav { background: var(--dawn); }
+.hero { min-height: 100svh; padding-top: calc(var(--nav-h) + 16px); padding-bottom: 32px; display: grid; }
+.grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 96px); align-items: end; }
+.copy { display: grid; gap: 28px; padding-bottom: 8px; }
+.copy h1 { display: grid; line-height: 0.82; letter-spacing: -0.065em; }
+.copy h1 small { font-size: clamp(1.3rem, 2.4vw, 2.2rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.35em; }
+.copy h1 span { font-size: clamp(4.6rem, 12.5vw, 12rem); font-weight: 700; margin-left: -0.05em; }
+.copy p { font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.3; letter-spacing: -0.02em; max-width: 26ch; color: var(--ink-2); }
+.copy .book { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; }
+.copy .book .btn { grid-column: 1 / -1; }
+.arches { position: relative; height: calc(100svh - var(--nav-h) - 48px); min-height: 520px; }
+.arch { position: absolute; overflow: hidden; border-radius: 999px 999px 6px 6px; background: var(--ink); }
+.arch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity 1.6s var(--ease), transform 7s var(--ease); }
+.arch img.on { opacity: 1; transform: none; }
+.arch--big { inset: 0 0 0 12%; }
+.arch--small { width: 38%; aspect-ratio: 3 / 4.4; left: -6%; bottom: 8%; border: 8px solid var(--dawn); z-index: 2; animation: float 1.2s var(--ease) 0.4s both; }
+@keyframes float { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+.cap { position: absolute; right: 0; bottom: -28px; font-size: 0.875rem; color: var(--ink-2); }
+.copy > * { animation: float 1s var(--ease) both; }
+.copy > :nth-child(2) { animation-delay: 0.1s; } .copy > :nth-child(3) { animation-delay: 0.2s; }
+@media (max-width: 60rem) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .arches { order: -1; height: 62svh; min-height: 0; }
+  .arch--big { inset: 0 0 0 18%; }
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-row">
+  <a class="wordmark" href="#">Hacienda Mónaco</a>
+  <nav class="links" aria-label="Principal"><a href="#">Alojamiento</a><a href="#">Experiencias</a><a href="#">Eventos</a><a href="#">Galería</a><a href="#">Nosotros</a></nav>
+  <a class="btn" href="#">Reservar</a>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="h">
+  <div class="wrap grid">
+    <div class="copy">
+      <h1 id="h"><small>Hacienda</small><span>Mónaco</span></h1>
+      <p>Una finca cafetera a 10 km de Pereira, toda para tu grupo.</p>
+      <div class="book">
+        <label>Llegada<span class="fake">vie, 15 ene</span></label>
+        <label>Salida<span class="fake">dom, 17 ene</span></label>
+        <a class="btn" href="#">Reservar por WhatsApp</a>
+      </div>
+    </div>
+    <div class="arches" aria-hidden="true">
+      <figure class="arch arch--big" data-cycle>
+        <img class="on" src="../img/m-casa-piscina-1600.webp" alt="">
+        <img src="../img/piscina-palmas-1440.webp" alt="" style="object-position:50% 62%">
+        <img src="../img/corredor-mecedoras-2-1440.webp" alt="" style="object-position:50% 60%">
+        <img src="../img/glorieta-vista-1440.webp" alt="">
+      </figure>
+      <figure class="arch arch--small" data-cycle>
+        <img class="on" src="../img/m-aves-960.webp" alt="">
+        <img src="../img/m-museo-960.webp" alt="">
+        <img src="../img/hamacas-960.webp" alt="">
+        <img src="../img/m-eventos-960.webp" alt="">
+      </figure>
+    </div>
+  </div>
+</section>
+<section class="after"><h2>Una finca cafetera de más de 100 años.</h2><p>Aquí sigue la página: quiénes somos, alojamiento, experiencias, eventos, galería y reservas.</p></section>
+</main>
+<nav class="switch" aria-label="Opciones de portada"><a href="zoom.html">A: Zoom</a><a href="arch.html" aria-current="page">B: Arco</a></nav>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('[data-cycle]').forEach((f,k)=>{const im=[...f.querySelectorAll('img')];let i=0;setTimeout(()=>setInterval(()=>{im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on')},5000),k*2500)});
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+/* Hero demos for Hacienda Mónaco: shared tokens and chrome */
+:root {
+  --dawn: #e7ece3; --noon: #f8f9f4; --night: #0f1612;
+  --ink: #17221b; --ink-2: #3c4a40; --chalk: #eef0e8; --chalk-2: #c4ccc2;
+  --red: #c3312a; --red-2: #a5251f; --red-ink: #fbf7f2; --paper: #fbfcf8; --field-line: #6f7a72;
+  --font: "Bricolage Grotesque", system-ui, sans-serif;
+  --nav-h: 72px; --pad: clamp(20px, 4vw, 64px); --max: 1440px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--dawn); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+h1, h2, p, figure { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--red-2); outline-offset: 3px; }
+.wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+
+.nav { position: fixed; inset: 0 0 auto; z-index: 40; }
+.nav-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--nav-h); }
+.wordmark { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; }
+.links { display: flex; gap: 28px; font-size: 0.9375rem; }
+.links a { text-decoration: none; }
+.links a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 0; font: 600 1rem/1 var(--font); text-decoration: none; white-space: nowrap; cursor: pointer; background: var(--red); color: var(--red-ink); transition: background-color 0.25s var(--ease), transform 0.15s var(--ease); }
+.btn:hover { background: var(--red-2); }
+.btn:active { transform: scale(0.98); }
+
+.book { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 12px; align-items: end; background: var(--noon); color: var(--ink); padding: 16px; border-radius: 24px; box-shadow: 0 24px 60px -30px color-mix(in oklab, var(--ink) 45%, transparent); }
+.book label { display: grid; gap: 6px; font-size: 0.875rem; color: var(--ink-2); min-width: 0; }
+.book .fake { height: 48px; display: flex; align-items: center; padding: 0 14px; background: var(--paper); border: 1px solid var(--field-line); border-radius: 12px; color: var(--ink); font-size: 1rem; white-space: nowrap; overflow: hidden; }
+
+.after { min-height: 80vh; padding: 160px var(--pad); background: var(--dawn); }
+.after h2 { font-size: clamp(2.4rem, 5vw, 5rem); letter-spacing: -0.04em; line-height: 1; max-width: 16ch; }
+.after p { margin-top: 24px; max-width: 52ch; font-size: 1.25rem; color: var(--ink-2); }
+
+.switch { position: fixed; right: 20px; top: 84px; z-index: 60; display: flex; gap: 4px; padding: 4px; background: var(--ink); border-radius: 999px; }
+.switch a { padding: 10px 18px; border-radius: 999px; color: var(--chalk); text-decoration: none; font-size: 0.875rem; font-weight: 600; }
+.switch a[aria-current] { background: var(--chalk); color: var(--ink); }
+
+@media (max-width: 60rem) {
+  .links { display: none; }
+  .book { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .book .btn { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
