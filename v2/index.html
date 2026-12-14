@@ -4,233 +4,180 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Hacienda Mónaco · Finca en Pereira para alquilar, pasadías y eventos</title>
-<meta name="description" content="Alquila Hacienda Mónaco completa, ven a pasar el día o celebra tu evento a 10 km de Pereira. Reserva en línea y confirma por WhatsApp.">
-<meta property="og:title" content="Hacienda Mónaco · Pereira">
-<meta property="og:description" content="Finca completa, pasadías y eventos en el Eje Cafetero. Reserva por WhatsApp.">
+<title>Hacienda Mónaco · Finca para alquilar en Pereira, pasadías y eventos</title>
+<meta name="description" content="Alquila Hacienda Mónaco completa, ven a pasar el día o celebra tu evento a 10 km de Pereira. Elige tu fecha y confirma por WhatsApp.">
+<meta name="theme-color" content="#0f2a1e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hacienda Mónaco, Pereira">
+<meta property="og:description" content="Toda la finca para tu grupo, pasadías y eventos a 10 km de Pereira. Reserva por WhatsApp.">
 <meta property="og:image" content="img/piscina-palmas-960.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/xn7gYHE41ni1AdIRggexSg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/piscina-palmas-1440.webp" imagesrcset="img/piscina-palmas-960.webp 960w, img/piscina-palmas-1440.webp 1200w" imagesizes="100vw">
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Hacienda Mónaco","description":"Finca de recreo para alquilar completa, pasadías y eventos a 10 km de Pereira, Risaralda.","image":"img/piscina-palmas-1440.webp","address":{"@type":"PostalAddress","addressLocality":"Pereira","addressRegion":"Risaralda","addressCountry":"CO"},"hasMap":"https://maps.app.goo.gl/Rs2EHXrqJMfVN9T86","amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscina","value":true},{"@type":"LocationFeatureSpecification","name":"Parqueadero","value":true},{"@type":"LocationFeatureSpecification","name":"Cocina","value":true},{"@type":"LocationFeatureSpecification","name":"Mesa de billar","value":true}],"sameAs":["https://www.instagram.com/_haciendamonaco","https://www.facebook.com/haciendamonacopereira/","https://www.youtube.com/@Monaco_pereira"]}
+</script>
 </head>
 <body>
 <a class="skip" href="#reservar" data-i18n="skip">Ir a reservar</a>
 
-<header class="top">
-  <a class="brand" href="#inicio">Hacienda Mónaco</a>
-  <nav class="nav" aria-label="Principal">
-    <a href="#casa" data-i18n="nav.casa">La casa</a>
-    <a href="#finca" data-i18n="nav.finca">Finca completa</a>
-    <a href="#pasadia" data-i18n="nav.pasadia">Pasadía</a>
-    <a href="#eventos" data-i18n="nav.eventos">Eventos</a>
-    <a href="#galeria" data-i18n="nav.galeria">Fotos</a>
-    <a href="#ubicacion" data-i18n="nav.ubicacion">Cómo llegar</a>
-  </nav>
-  <div class="top-actions">
-    <button class="lang" type="button" id="langToggle" aria-label="Change language to English">EN</button>
-    <a class="btn btn-small" href="#reservar" data-i18n="cta.reservar">Reservar</a>
+<header class="nav">
+  <div class="container nav-row">
+    <a class="wordmark" href="#inicio">Hacienda Mónaco</a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#casa" data-i18n="nav.casa">La casa</a>
+      <a href="#planes" data-i18n="nav.planes">Planes</a>
+      <a href="#llegar" data-i18n="nav.llegar">Cómo llegar</a>
+      <button type="button" class="link-btn" data-gallery data-i18n="nav.fotos">Fotos</button>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang" type="button" id="langToggle" lang="en" aria-label="Change language to English">EN</button>
+      <a class="btn btn--primary btn--sm" href="#reservar" data-i18n="cta.book">Reservar</a>
+    </div>
   </div>
 </header>
 
 <main>
-<!-- HERO + BOOKING -->
-<section class="hero" id="inicio">
-  <div class="hero-photo">
-    <picture>
-      <img src="img/piscina-palmas-960.webp" srcset="img/piscina-palmas-480.webp 480w, img/piscina-palmas-960.webp 960w, img/piscina-palmas-1440.webp 1200w" sizes="(min-width: 960px) 50vw, 100vw" alt="Piscina de Hacienda Mónaco rodeada de palmas, con el valle al fondo" fetchpriority="high">
-    </picture>
+<section class="hero" id="inicio" aria-labelledby="hero-h">
+  <figure class="hero-photo photo" data-slot="hero" data-alt="Piscina de la finca entre palmas, con las montañas al fondo">
+    <img src="img/piscina-palmas-1440.webp" srcset="img/piscina-palmas-960.webp 960w, img/piscina-palmas-1440.webp 1200w" sizes="100vw" width="1200" height="1600" alt="Piscina de la finca entre palmas, con las montañas al fondo" fetchpriority="high">
+  </figure>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="container hero-body">
+    <div class="hero-text">
+      <h1 id="hero-h" data-i18n="hero.h">Toda la finca, solo para tu grupo.</h1>
+      <p class="lead" data-i18n="hero.lead">Casa de hacienda con piscina y prado, a 10 km de Pereira.</p>
+    </div>
+    <div class="booking" data-booking="hero">
+      <a class="btn btn--primary" href="https://wa.me/message/RD2JR42HZDJHG1">Reservar por WhatsApp</a>
+    </div>
   </div>
-  <div class="hero-body">
-    <p class="kicker" data-i18n="hero.kicker">Eje Cafetero · a 10 km de Pereira</p>
-    <h1 data-i18n="hero.title">Una casa de hacienda para tu grupo, con piscina y el valle enfrente.</h1>
-    <p class="lede" data-i18n="hero.lede">Alquila la finca completa, ven a pasar el día o celebra tu evento. Llena la reserva y la enviamos directo a nuestro WhatsApp.</p>
+</section>
 
-    <form class="book" id="reservar" novalidate>
-      <fieldset class="tabs" role="radiogroup" aria-label="Tipo de reserva">
-        <label><input type="radio" name="tipo" value="finca" checked><span data-i18n="tab.finca">Finca completa</span></label>
-        <label><input type="radio" name="tipo" value="pasadia"><span data-i18n="tab.pasadia">Pasadía</span></label>
-        <label><input type="radio" name="tipo" value="evento"><span data-i18n="tab.evento">Evento</span></label>
-      </fieldset>
+<section class="index-sec" id="casa" aria-labelledby="idx-h">
+  <div class="container index-grid">
+    <div class="index-side">
+      <h2 id="idx-h" data-i18n="idx.h">Lo que hay en la casa</h2>
+      <figure class="photo index-photo" data-slot="corredor" data-alt="Corredor con mecedoras rojas que da al jardín y la piscina">
+        <img loading="lazy" src="img/corredor-mecedoras-2-960.webp" srcset="img/corredor-mecedoras-2-480.webp 480w, img/corredor-mecedoras-2-960.webp 960w" sizes="(min-width: 60rem) 40vw, 100vw" width="960" height="1280" alt="Corredor con mecedoras rojas que da al jardín y la piscina">
+      </figure>
+      <p class="caption" data-i18n="bleed.cap">El corredor de las mecedoras mira al jardín y a la piscina.</p>
+      <button type="button" class="btn btn--secondary btn--sm" data-gallery><span class="ico ico--images" aria-hidden="true"></span><span data-i18n="cta.fotos">Ver las 34 fotos</span></button>
+    </div>
+    <ul class="index" id="spaces"></ul>
+  </div>
+</section>
 
-      <div class="grid2" data-show="finca">
-        <label class="field"><span data-i18n="f.llegada">Llegada</span><input type="date" name="llegada"></label>
-        <label class="field"><span data-i18n="f.salida">Salida</span><input type="date" name="salida"></label>
+<section class="planes" id="planes" aria-labelledby="pl-h">
+  <div class="container">
+    <h2 id="pl-h" data-i18n="pl.h">Elige cómo venir</h2>
+    <div class="switch" data-switch>
+      <div class="seg" role="tablist" aria-label="Planes">
+        <button role="tab" id="tab-finca" aria-controls="pan-finca" aria-selected="true" data-i18n="tab.finca">Finca</button>
+        <button role="tab" id="tab-pasadia" aria-controls="pan-pasadia" aria-selected="false" tabindex="-1" data-i18n="tab.pasadia">Pasadía</button>
+        <button role="tab" id="tab-evento" aria-controls="pan-evento" aria-selected="false" tabindex="-1" data-i18n="tab.evento">Evento</button>
       </div>
-      <div class="grid2" data-show="pasadia evento" hidden>
-        <label class="field"><span data-i18n="f.fecha">Fecha</span><input type="date" name="fecha"></label>
-        <label class="field" data-show="evento" hidden><span data-i18n="f.tipoEvento">Tipo de evento</span>
-          <select name="tipoEvento">
-            <option value="boda" data-i18n="ev.boda">Boda</option>
-            <option value="cumple" data-i18n="ev.cumple">Cumpleaños</option>
-            <option value="empresa" data-i18n="ev.empresa">Empresa o retiro</option>
-            <option value="familia" data-i18n="ev.familia">Reunión familiar</option>
-            <option value="otro" data-i18n="ev.otro">Otro</option>
-          </select>
-        </label>
-      </div>
-      <div class="grid2">
-        <label class="field"><span data-i18n="f.personas">Personas</span>
-          <span class="stepper"><button type="button" data-step="-1" aria-label="Menos">−</button><input type="number" name="personas" value="8" min="1" inputmode="numeric"><button type="button" data-step="1" aria-label="Más">+</button></span>
-        </label>
-        <label class="field"><span data-i18n="f.nombre">Tu nombre</span><input type="text" name="nombre" autocomplete="name" required></label>
-      </div>
-      <div class="extras" id="extras"></div>
-      <label class="field"><span data-i18n="f.nota">Algo más (opcional)</span><textarea name="nota" rows="2" data-i18n-ph="f.notaPh" placeholder="Mascotas, hora de llegada, alguna pregunta"></textarea></label>
 
-      <div class="summary" id="summary" aria-live="polite"></div>
-      <p class="error" id="formError" role="alert" hidden></p>
-      <button class="btn btn-wa" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg><span data-i18n="cta.enviar">Enviar reserva por WhatsApp</span></button>
-      <p class="fine" data-i18n="f.fine">No cobramos nada aquí. Te respondemos por WhatsApp con disponibilidad y precio.</p>
-    </form>
-  </div>
-</section>
+      <section role="tabpanel" id="pan-finca" aria-labelledby="tab-finca" class="panel">
+        <div class="panel-split">
+          <div class="panel-text">
+            <h3 data-i18n="finca.h">La casa entera para tu grupo</h3>
+            <p data-i18n="finca.p">Las habitaciones, la cocina, la piscina y el prado quedan para ustedes durante toda la estadía.</p>
+            <dl class="facts" data-facts="finca"></dl>
+            <a class="btn btn--secondary" href="#reservar" data-pick="finca" data-i18n="cta.book">Reservar</a>
+          </div>
+          <ul class="rail" tabindex="0" aria-label="Habitaciones">
+            <li><figure class="photo room" data-slot="room-1"><img loading="lazy" src="img/habitacion-king-960.webp" srcset="img/habitacion-king-480.webp 480w, img/habitacion-king-960.webp 960w" sizes="(min-width: 60rem) 22vw, 70vw" width="960" height="1280" alt="Habitación con cama doble grande y sillón"></figure><p class="caption" data-i18n="room.1">Cama doble grande</p></li>
+            <li><figure class="photo room" data-slot="room-2"><img loading="lazy" src="img/habitacion-principal-960.webp" srcset="img/habitacion-principal-480.webp 480w, img/habitacion-principal-960.webp 960w" sizes="(min-width: 60rem) 22vw, 70vw" width="960" height="1280" alt="Habitación con cama de madera, armario y sillón"></figure><p class="caption" data-i18n="room.2">Cama de madera y armario</p></li>
+            <li><figure class="photo room" data-slot="room-3"><img loading="lazy" src="img/habitacion-bano-960.webp" srcset="img/habitacion-bano-480.webp 480w, img/habitacion-bano-960.webp 960w" sizes="(min-width: 60rem) 22vw, 70vw" width="960" height="1280" alt="Habitación con cama doble, escritorio y baño privado"></figure><p class="caption" data-i18n="room.3">Con baño privado</p></li>
+            <li><figure class="photo room" data-slot="room-4"><img loading="lazy" src="img/habitacion-doble-cuadro-960.webp" srcset="img/habitacion-doble-cuadro-480.webp 480w, img/habitacion-doble-cuadro-960.webp 960w" sizes="(min-width: 60rem) 22vw, 70vw" width="960" height="1280" alt="Habitación con dos camas sencillas y escritorio"></figure><p class="caption" data-i18n="room.4">Dos camas y escritorio</p></li>
+            <li><figure class="photo room" data-slot="room-5"><img loading="lazy" src="img/habitacion-doble-960.webp" srcset="img/habitacion-doble-480.webp 480w, img/habitacion-doble-960.webp 960w" sizes="(min-width: 60rem) 22vw, 70vw" width="960" height="1280" alt="Habitación amplia con dos camas sencillas"></figure><p class="caption" data-i18n="room.5">Dos camas sencillas</p></li>
+            <li><figure class="photo room" data-slot="room-6"><img loading="lazy" src="img/habitacion-sencilla-960.webp" srcset="img/habitacion-sencilla-480.webp 480w, img/habitacion-sencilla-960.webp 960w" sizes="(min-width: 60rem) 22vw, 70vw" width="960" height="1280" alt="Habitación con cama sencilla y ventana"></figure><p class="caption" data-i18n="room.6">Sencilla con ventana</p></li>
+            <li><figure class="photo room" data-slot="room-7"><img loading="lazy" src="img/habitacion-sencilla-jardin-960.webp" srcset="img/habitacion-sencilla-jardin-480.webp 480w, img/habitacion-sencilla-jardin-960.webp 960w" sizes="(min-width: 60rem) 22vw, 70vw" width="960" height="1280" alt="Habitación sencilla con puerta al corredor y al jardín"></figure><p class="caption" data-i18n="room.7">Sale al corredor</p></li>
+          </ul>
+        </div>
+      </section>
 
-<!-- LA CASA -->
-<section class="casa" id="casa">
-  <div class="wrap split">
-    <div class="copy">
-      <p class="kicker" data-i18n="casa.kicker">La casa</p>
-      <h2 data-i18n="casa.title">Corredores largos, techos de esterilla y piso de barro cocido.</h2>
-      <p data-i18n="casa.p1">Entras por un patio cubierto de baldosa con flores de la finca en cada esquina. A un lado quedan las habitaciones, al otro el corredor que da a la piscina.</p>
-      <p data-i18n="casa.p2">Los corredores tienen mecedoras, hamacas y una mesa de billar. Si llueve, el grupo sigue afuera sin mojarse.</p>
-    </div>
-    <figure class="tall"><img loading="lazy" src="img/patio-largo-2-960.webp" srcset="img/patio-largo-2-480.webp 480w, img/patio-largo-2-960.webp 960w" sizes="(min-width: 960px) 40vw, 100vw" alt="Patio cubierto con baldosa de barro, plantas y flores"></figure>
-  </div>
-  <div class="wrap trio">
-    <figure><img loading="lazy" src="img/corredor-mecedoras-2-960.webp" srcset="img/corredor-mecedoras-2-480.webp 480w, img/corredor-mecedoras-2-960.webp 960w" sizes="(min-width: 960px) 33vw, 100vw" alt="Corredor con mecedoras rojas mirando al jardín"><figcaption data-i18n="cap.mecedoras">El corredor de las mecedoras</figcaption></figure>
-    <figure><img loading="lazy" src="img/hamacas-960.webp" srcset="img/hamacas-480.webp 480w, img/hamacas-960.webp 960w" sizes="(min-width: 960px) 33vw, 100vw" alt="Hamacas colgadas en el corredor frente al jardín"><figcaption data-i18n="cap.hamacas">Hamacas frente al jardín</figcaption></figure>
-    <figure><img loading="lazy" src="img/billar-corredor-960.webp" srcset="img/billar-corredor-480.webp 480w, img/billar-corredor-960.webp 960w" sizes="(min-width: 960px) 33vw, 100vw" alt="Mesa de billar en el corredor junto al comedor exterior"><figcaption data-i18n="cap.billar">Billar y comedor al aire libre</figcaption></figure>
-  </div>
-</section>
+      <section role="tabpanel" id="pan-pasadia" aria-labelledby="tab-pasadia" class="panel">
+        <div class="panel-split panel-split--photo">
+          <div class="panel-text">
+            <h3 data-i18n="pas.h">Un día de piscina y prado</h3>
+            <p data-i18n="pas.p">Llega en la mañana, nada, almuerza en el comedor techado junto a la piscina y vuelve a Pereira en la tarde.</p>
+            <dl class="facts" data-facts="pasadia"></dl>
+            <a class="btn btn--secondary" href="#reservar" data-pick="pasadia" data-i18n="cta.book">Reservar</a>
+          </div>
+          <figure class="photo panel-photo" data-slot="pasadia"><img loading="lazy" src="img/kiosko-comedor-piscina-960.webp" srcset="img/kiosko-comedor-piscina-480.webp 480w, img/kiosko-comedor-piscina-960.webp 960w, img/kiosko-comedor-piscina-1440.webp 1200w" sizes="(min-width: 60rem) 50vw, 100vw" width="1200" height="1600" alt="Comedor techado junto a la piscina, con las montañas al fondo"></figure>
+        </div>
+      </section>
 
-<!-- FINCA COMPLETA -->
-<section class="finca" id="finca">
-  <div class="wrap">
-    <div class="head-row">
-      <div>
-        <p class="kicker" data-i18n="finca.kicker">Finca completa</p>
-        <h2 data-i18n="finca.title">Toda la casa para tu grupo.</h2>
-      </div>
-      <p class="head-note" data-i18n="finca.note">Habitaciones con camas dobles y sencillas, ventilador de techo y closet. Cocina equipada, sala, dos comedores y la piscina solo para ustedes.</p>
-    </div>
-    <div class="rooms" tabindex="0" aria-label="Habitaciones">
-      <figure><img loading="lazy" src="img/habitacion-king-960.webp" srcset="img/habitacion-king-480.webp 480w, img/habitacion-king-960.webp 960w" sizes="(min-width: 960px) 30vw, 80vw" alt="Habitación con cama doble grande"><figcaption data-i18n="room.1">Cama doble grande</figcaption></figure>
-      <figure><img loading="lazy" src="img/habitacion-principal-960.webp" srcset="img/habitacion-principal-480.webp 480w, img/habitacion-principal-960.webp 960w" sizes="(min-width: 960px) 30vw, 80vw" alt="Habitación con cama de madera, sillón y armario"><figcaption data-i18n="room.2">Cama de madera y sillón</figcaption></figure>
-      <figure><img loading="lazy" src="img/habitacion-doble-cuadro-960.webp" srcset="img/habitacion-doble-cuadro-480.webp 480w, img/habitacion-doble-cuadro-960.webp 960w" sizes="(min-width: 960px) 30vw, 80vw" alt="Habitación con dos camas sencillas y escritorio"><figcaption data-i18n="room.3">Dos camas y escritorio</figcaption></figure>
-      <figure><img loading="lazy" src="img/habitacion-bano-960.webp" srcset="img/habitacion-bano-480.webp 480w, img/habitacion-bano-960.webp 960w" sizes="(min-width: 960px) 30vw, 80vw" alt="Habitación con cama doble y baño privado"><figcaption data-i18n="room.4">Con baño privado</figcaption></figure>
-      <figure><img loading="lazy" src="img/habitacion-doble-960.webp" srcset="img/habitacion-doble-480.webp 480w, img/habitacion-doble-960.webp 960w" sizes="(min-width: 960px) 30vw, 80vw" alt="Habitación amplia con dos camas sencillas"><figcaption data-i18n="room.5">Dos camas sencillas</figcaption></figure>
-      <figure><img loading="lazy" src="img/habitacion-sencilla-960.webp" srcset="img/habitacion-sencilla-480.webp 480w, img/habitacion-sencilla-960.webp 960w" sizes="(min-width: 960px) 30vw, 80vw" alt="Habitación sencilla con ventana"><figcaption data-i18n="room.6">Sencilla con ventana</figcaption></figure>
-      <figure><img loading="lazy" src="img/habitacion-sencilla-jardin-960.webp" srcset="img/habitacion-sencilla-jardin-480.webp 480w, img/habitacion-sencilla-jardin-960.webp 960w" sizes="(min-width: 960px) 30vw, 80vw" alt="Habitación sencilla con puerta al corredor y al jardín"><figcaption data-i18n="room.7">Sale directo al corredor</figcaption></figure>
-    </div>
-    <div class="spaces">
-      <figure class="sp-a"><img loading="lazy" src="img/sala-960.webp" srcset="img/sala-480.webp 480w, img/sala-960.webp 960w" sizes="(min-width: 960px) 40vw, 100vw" alt="Sala con sofás y televisor"><figcaption data-i18n="sp.sala">Sala</figcaption></figure>
-      <figure class="sp-b"><img loading="lazy" src="img/comedor-redondo-960.webp" srcset="img/comedor-redondo-480.webp 480w, img/comedor-redondo-960.webp 960w" sizes="(min-width: 960px) 30vw, 50vw" alt="Comedor con mesa redonda y mesa larga"><figcaption data-i18n="sp.comedor">Comedor</figcaption></figure>
-      <figure class="sp-c"><img loading="lazy" src="img/cocina-960.webp" srcset="img/cocina-480.webp 480w, img/cocina-960.webp 960w" sizes="(min-width: 960px) 30vw, 50vw" alt="Cocina con estufa, doble lavaplatos y gabinetes de madera"><figcaption data-i18n="sp.cocina">Cocina</figcaption></figure>
-    </div>
-    <ul class="facts" id="factsList"></ul>
-    <a class="btn" href="#reservar" data-pick="finca" data-i18n="cta.finca">Reservar la finca</a>
-  </div>
-</section>
-
-<!-- PASADIA -->
-<section class="band" id="pasadia">
-  <figure class="band-photo"><img loading="lazy" src="img/kiosko-comedor-piscina-960.webp" srcset="img/kiosko-comedor-piscina-480.webp 480w, img/kiosko-comedor-piscina-960.webp 960w, img/kiosko-comedor-piscina-1440.webp 1200w" sizes="(min-width: 960px) 50vw, 100vw" alt="Comedor techado junto a la piscina con vista a las montañas"></figure>
-  <div class="band-body">
-    <p class="kicker" data-i18n="pas.kicker">Pasadía</p>
-    <h2 data-i18n="pas.title">Sal de Pereira en la mañana y vuelve con el sol del día encima.</h2>
-    <p data-i18n="pas.p1">Usa la piscina, almuerza en el comedor techado, juega billar o duerme la siesta en una hamaca. Los niños tienen prado de sobra para correr.</p>
-    <p class="pending" id="pasadiaInfo"></p>
-    <a class="btn" href="#reservar" data-pick="pasadia" data-i18n="cta.pasadia">Reservar pasadía</a>
-  </div>
-</section>
-
-<!-- EVENTOS -->
-<section class="band band-rev" id="eventos">
-  <figure class="band-photo"><img loading="lazy" src="img/patio-mosaico-960.webp" srcset="img/patio-mosaico-480.webp 480w, img/patio-mosaico-960.webp 960w, img/patio-mosaico-1440.webp 1200w" sizes="(min-width: 960px) 50vw, 100vw" alt="Patio cubierto con baldosa y mosaico, decorado con heliconias"></figure>
-  <div class="band-body">
-    <p class="kicker" data-i18n="ev.kicker">Eventos y bodas</p>
-    <h2 data-i18n="ev.title">El patio cubierto aguanta la lluvia y la pista de baile.</h2>
-    <p data-i18n="ev.p1">Monta la mesa larga en el patio, la ceremonia en el jardín y la rumba en el corredor. La glorieta sirve para la foto de los novios o para la mesa de postres.</p>
-    <p data-i18n="ev.p2">Cuéntanos la fecha y cuántos invitados esperas. Te respondemos con lo que incluye y el precio.</p>
-    <a class="btn" href="#reservar" data-pick="evento" data-i18n="cta.evento">Cotizar mi evento</a>
-  </div>
-</section>
-
-<!-- AFUERA -->
-<section class="afuera">
-  <div class="wrap">
-    <p class="kicker" data-i18n="af.kicker">Afuera</p>
-    <h2 data-i18n="af.title">Prado, árboles viejos y una glorieta para comer al fresco.</h2>
-    <div class="mosaic">
-      <figure class="m1"><img loading="lazy" src="img/glorieta-vista-960.webp" srcset="img/glorieta-vista-480.webp 480w, img/glorieta-vista-960.webp 960w" sizes="(min-width: 960px) 40vw, 100vw" alt="Mesa bajo la glorieta mirando hacia la casa"></figure>
-      <figure class="m2"><img loading="lazy" src="img/sendero-arboles-960.webp" srcset="img/sendero-arboles-480.webp 480w, img/sendero-arboles-960.webp 960w" sizes="(min-width: 960px) 30vw, 50vw" alt="Sendero de baldosa entre árboles grandes hacia la casa"></figure>
-      <figure class="m3"><img loading="lazy" src="img/piscina-casa-960.webp" srcset="img/piscina-casa-480.webp 480w, img/piscina-casa-960.webp 960w" sizes="(min-width: 960px) 30vw, 50vw" alt="Piscina frente a la casa con techo de teja"></figure>
-      <figure class="m4"><img loading="lazy" src="img/jardin-casa-960.webp" srcset="img/jardin-casa-480.webp 480w, img/jardin-casa-960.webp 960w" sizes="(min-width: 960px) 30vw, 50vw" alt="Jardín con hibiscos amarillos frente al corredor"></figure>
+      <section role="tabpanel" id="pan-evento" aria-labelledby="tab-evento" class="panel">
+        <div class="panel-split panel-split--photo">
+          <div class="panel-text">
+            <h3 data-i18n="ev.h">Bodas, cumpleaños y empresa</h3>
+            <p data-i18n="ev.p">El patio cubierto aguanta la lluvia, el prado recibe la ceremonia y el corredor la fiesta. Dinos la fecha y cuántos invitados esperas.</p>
+            <dl class="facts" data-facts="evento"></dl>
+            <a class="btn btn--secondary" href="#reservar" data-pick="evento" data-i18n="cta.quote">Cotizar evento</a>
+          </div>
+          <figure class="photo panel-photo" data-slot="evento"><img loading="lazy" src="img/patio-mosaico-960.webp" srcset="img/patio-mosaico-480.webp 480w, img/patio-mosaico-960.webp 960w, img/patio-mosaico-1440.webp 1200w" sizes="(min-width: 60rem) 50vw, 100vw" width="1200" height="1600" alt="Patio cubierto con baldosa de barro, mosaico y heliconias"></figure>
+        </div>
+      </section>
     </div>
   </div>
 </section>
 
-<!-- GALERIA -->
-<section class="galeria" id="galeria">
-  <div class="wrap">
-    <div class="head-row">
-      <div>
-        <p class="kicker" data-i18n="gal.kicker">Fotos</p>
-        <h2 data-i18n="gal.title">Recorre la finca antes de venir.</h2>
+<section class="llegar" id="llegar" aria-labelledby="ll-h">
+  <div class="container rows-grid">
+    <h2 id="ll-h" data-i18n="ll.h">Cómo llegar</h2>
+    <dl class="rows">
+      <div><dt data-i18n="ll.d1">Distancia</dt><dd data-i18n="ll.v1">10 km desde Pereira, Risaralda</dd></div>
+      <div><dt data-i18n="ll.d2">Parqueadero</dt><dd data-i18n="ll.v2">Dentro de la finca</dd></div>
+      <div><dt data-i18n="ll.d3">Ubicación exacta</dt><dd><span data-i18n="ll.v3">Te la enviamos por WhatsApp al confirmar.</span> <a id="mapsLink" href="https://maps.app.goo.gl/Rs2EHXrqJMfVN9T86" target="_blank" rel="noopener" data-i18n="ll.maps">Abrir en Google Maps</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band--cream close" id="reservar" aria-labelledby="rs-h">
+  <div class="container close-grid">
+    <div class="close-form">
+      <h2 id="rs-h" data-i18n="rs.h">Aparta tu fecha</h2>
+      <p class="lead" data-i18n="rs.lead">Te respondemos por WhatsApp con disponibilidad y precio.</p>
+      <div class="booking" data-booking="full">
+        <a class="btn btn--primary" href="https://wa.me/message/RD2JR42HZDJHG1">Reservar por WhatsApp</a>
       </div>
     </div>
-    <div class="gal" id="gal"></div>
-  </div>
-</section>
-
-<!-- UBICACION -->
-<section class="ubicacion" id="ubicacion">
-  <div class="wrap split">
-    <div class="copy">
-      <p class="kicker" data-i18n="ub.kicker">Cómo llegar</p>
-      <h2 data-i18n="ub.title">A 10 km de Pereira, en el Eje Cafetero.</h2>
-      <p data-i18n="ub.p1">Te mandamos la ubicación exacta por WhatsApp cuando confirmes. Hay parqueadero dentro de la finca.</p>
-      <a class="btn btn-ghost" id="mapsLink" href="#" target="_blank" rel="noopener" data-i18n="ub.maps">Abrir en Google Maps</a>
-    </div>
-    <figure><img loading="lazy" src="img/patio-entrada-2-960.webp" srcset="img/patio-entrada-2-480.webp 480w, img/patio-entrada-2-960.webp 960w" sizes="(min-width: 960px) 40vw, 100vw" alt="Entrada a la finca con parqueadero al fondo del patio"></figure>
-  </div>
-</section>
-
-<section class="closing">
-  <div class="wrap">
-    <h2 data-i18n="close.title">¿Ya tienes la fecha?</h2>
-    <p data-i18n="close.p">Llena la reserva en un minuto y te contestamos por WhatsApp.</p>
-    <a class="btn" href="#reservar" data-i18n="cta.reservar2">Hacer mi reserva</a>
+    <figure class="photo close-photo" data-slot="close"><img loading="lazy" src="img/glorieta-vista-960.webp" srcset="img/glorieta-vista-480.webp 480w, img/glorieta-vista-960.webp 960w, img/glorieta-vista-1440.webp 1200w" sizes="(min-width: 60rem) 40vw, 100vw" width="1200" height="1600" alt="Mesa bajo la glorieta, con el sendero hacia la casa"></figure>
   </div>
 </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-row">
-    <div>
-      <p class="brand">Hacienda Mónaco</p>
-      <p data-i18n="foot.loc">Pereira, Risaralda · Colombia</p>
+  <div class="container">
+    <p class="foot-mark">Hacienda Mónaco</p>
+    <div class="foot-row">
+      <p data-i18n="foot.loc">Pereira, Risaralda, Colombia</p>
+      <nav class="foot-links" aria-label="Redes">
+        <a href="https://www.instagram.com/_haciendamonaco" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/haciendamonacopereira/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.youtube.com/@Monaco_pereira" target="_blank" rel="noopener">YouTube</a>
+        <a class="wa-link" href="https://wa.me/message/RD2JR42HZDJHG1" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+      <p class="legal">© 2026 Hacienda Mónaco</p>
     </div>
-    <nav class="social" aria-label="Redes">
-      <a id="lnkIg" href="#" target="_blank" rel="noopener">Instagram</a>
-      <a id="lnkFb" href="#" target="_blank" rel="noopener">Facebook</a>
-      <a id="lnkYt" href="#" target="_blank" rel="noopener">YouTube</a>
-      <a id="lnkWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
-    </nav>
   </div>
 </footer>
 
 <div class="mbar">
-  <a class="btn" href="#reservar" data-i18n="cta.reservar">Reservar</a>
-  <a class="btn btn-wa" id="mbarWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn btn--primary" href="#reservar" data-i18n="cta.book">Reservar</a>
+  <a class="btn btn--secondary wa-link" href="https://wa.me/message/RD2JR42HZDJHG1" target="_blank" rel="noopener"><span class="ico ico--wa" aria-hidden="true"></span>WhatsApp</a>
 </div>
 
-<dialog class="lightbox" id="lightbox">
-  <button type="button" class="lb-close" aria-label="Cerrar">×</button>
-  <button type="button" class="lb-prev" aria-label="Anterior">‹</button>
-  <img alt="">
-  <button type="button" class="lb-next" aria-label="Siguiente">›</button>
+<dialog class="lightbox" id="lightbox" aria-label="Fotos de la finca">
+  <button type="button" class="lb-btn lb-close" aria-label="Cerrar"><span class="ico ico--x" aria-hidden="true"></span></button>
+  <button type="button" class="lb-btn lb-prev" aria-label="Anterior"><span class="ico ico--prev" aria-hidden="true"></span></button>
+  <img src="img/piscina-palmas-1440.webp" alt="Piscina de la finca entre palmas">
+  <p class="lb-count caption" aria-live="polite"></p>
+  <button type="button" class="lb-btn lb-next" aria-label="Siguiente"><span class="ico ico--next" aria-hidden="true"></span></button>
 </dialog>
 
 <div class="toast" id="toast" role="status" hidden></div>

@@ -23,21 +23,18 @@ const CONFIG = {
 
   pasadia: {
     hours: "",        // e.g. "9:00 a. m. a 5:00 p. m."
-    includesEs: "",   // e.g. "Piscina, almuerzo típico y zonas verdes."
+    includesEs: "",   // e.g. "Piscina, almuerzo y zonas verdes"
     includesEn: "",
   },
 
   eventMaxGuests: null,
 
-  // Optional extras shown as checkboxes. for: which booking types show it.
+  // Optional extras shown as checkboxes in the booking form.
   // Example: { id: "almuerzo", es: "Almuerzo típico", en: "Local lunch", for: ["finca","pasadia"] }
   extras: [],
 
   links: {
     maps: "https://maps.app.goo.gl/Rs2EHXrqJMfVN9T86?g_st=aw",
-    instagram: "https://www.instagram.com/_haciendamonaco",
-    facebook: "https://www.facebook.com/haciendamonacopereira/",
-    youtube: "https://www.youtube.com/@Monaco_pereira",
   },
 };
 
@@ -45,175 +42,182 @@ const CONFIG = {
 
 const EN = {
   "skip": "Skip to booking",
-  "nav.casa": "The house", "nav.finca": "Whole finca", "nav.pasadia": "Day pass",
-  "nav.eventos": "Events", "nav.galeria": "Photos", "nav.ubicacion": "Getting here",
-  "cta.reservar": "Book", "cta.enviar": "Send booking on WhatsApp",
-  "cta.finca": "Book the finca", "cta.pasadia": "Book a day pass", "cta.evento": "Get an event quote",
-  "cta.reservar2": "Make my booking",
-  "hero.kicker": "Coffee Region · 10 km from Pereira",
-  "hero.title": "A hacienda house for your group, with a pool and the valley in front.",
-  "hero.lede": "Rent the whole finca, come for the day or host your event. Fill in the booking and it goes straight to our WhatsApp.",
-  "tab.finca": "Whole finca", "tab.pasadia": "Day pass", "tab.evento": "Event",
-  "f.llegada": "Check-in", "f.salida": "Check-out", "f.fecha": "Date", "f.tipoEvento": "Type of event",
-  "ev.boda": "Wedding", "ev.cumple": "Birthday", "ev.empresa": "Company or retreat", "ev.familia": "Family gathering", "ev.otro": "Other",
-  "f.personas": "Guests", "f.nombre": "Your name", "f.nota": "Anything else (optional)",
-  "f.notaPh": "Pets, arrival time, a question",
-  "f.fine": "You pay nothing here. We reply on WhatsApp with availability and price.",
-  "casa.kicker": "The house",
-  "casa.title": "Long corridors, cane ceilings and fired-clay floors.",
-  "casa.p1": "You walk in through a covered tile courtyard with flowers from the finca in every corner. The bedrooms sit on one side and the corridor to the pool runs along the other.",
-  "casa.p2": "The corridors have rocking chairs, hammocks and a pool table. When it rains, your group stays outside and stays dry.",
-  "cap.mecedoras": "The rocking-chair corridor", "cap.hamacas": "Hammocks facing the garden", "cap.billar": "Pool table and outdoor dining",
-  "finca.kicker": "Whole finca", "finca.title": "The whole house for your group.",
-  "finca.note": "Bedrooms with double and single beds, ceiling fans and closets. A full kitchen, a living room, two dining areas and the pool just for you.",
-  "room.1": "Large double bed", "room.2": "Wooden bed and armchair", "room.3": "Two beds and a desk", "room.4": "Private bathroom",
+  "nav.casa": "The house", "nav.planes": "Stays", "nav.llegar": "Getting here", "nav.fotos": "Photos",
+  "cta.book": "Book", "cta.quote": "Get an event quote", "cta.fotos": "See all 34 photos",
+  "hero.h": "The whole finca, just for your group.",
+  "hero.lead": "A hacienda house with a pool and lawns, 10 km from Pereira.",
+  "bleed.cap": "The rocking-chair corridor looks out on the garden and the pool.",
+  "idx.h": "What's in the house",
+  "pl.h": "Choose how to come",
+  "tab.finca": "Stay", "tab.pasadia": "Day pass", "tab.evento": "Event",
+  "finca.h": "The whole house for your group",
+  "finca.p": "The bedrooms, kitchen, pool and lawns are yours for the whole stay.",
+  "room.1": "Large double bed", "room.2": "Wooden bed and wardrobe", "room.3": "Private bathroom", "room.4": "Two beds and a desk",
   "room.5": "Two single beds", "room.6": "Single with a window", "room.7": "Opens onto the corridor",
-  "sp.sala": "Living room", "sp.comedor": "Dining room", "sp.cocina": "Kitchen",
-  "pas.kicker": "Day pass",
-  "pas.title": "Leave Pereira in the morning and head back with a full day of sun on you.",
-  "pas.p1": "Swim, eat lunch in the covered dining area, shoot pool or nap in a hammock. Kids get a whole lawn to run on.",
-  "ev.kicker": "Events and weddings",
-  "ev.title": "The covered courtyard handles the rain and the dance floor.",
-  "ev.p1": "Set the long table in the courtyard, the ceremony on the lawn and the party in the corridor. The gazebo works for the couple's photos or the dessert table.",
-  "ev.p2": "Tell us the date and how many guests you expect. We reply with what's included and the price.",
-  "af.kicker": "Outside", "af.title": "Lawns, old trees and a gazebo for eating outdoors.",
-  "gal.kicker": "Photos", "gal.title": "Walk the finca before you come.",
-  "ub.kicker": "Getting here", "ub.title": "10 km from Pereira, in the Coffee Region.",
-  "ub.p1": "We send you the exact location on WhatsApp once you confirm. You can park inside the finca.",
-  "ub.maps": "Open in Google Maps",
-  "close.title": "Got your date?", "close.p": "Fill in the booking in a minute and we'll answer on WhatsApp.",
-  "foot.loc": "Pereira, Risaralda · Colombia",
+  "pas.h": "A day of pool and lawns",
+  "pas.p": "Arrive in the morning, swim, eat lunch in the covered dining area by the pool and head back to Pereira in the afternoon.",
+  "ev.h": "Weddings, birthdays and company days",
+  "ev.p": "The covered courtyard handles the rain, the lawn takes the ceremony and the corridor takes the party. Tell us the date and how many guests you expect.",
+  "ll.h": "Getting here", "ll.d1": "Distance", "ll.v1": "10 km from Pereira, Risaralda", "ll.d2": "Parking", "ll.v2": "Inside the finca",
+  "ll.d3": "Exact location", "ll.v3": "We send it on WhatsApp once you confirm.", "ll.maps": "Open in Google Maps",
+  "rs.h": "Save your date", "rs.lead": "We reply on WhatsApp with availability and price.",
+  "foot.loc": "Pereira, Risaralda, Colombia",
 };
+
+const SPACES = [
+  { es: ["Habitaciones", "Camas dobles y sencillas, ventilador y closet."], en: ["Bedrooms", "Double and single beds, fans and closets."], count: () => CONFIG.house.bedrooms },
+  { es: ["Corredores", "Mecedoras y hamacas bajo techo de esterilla."], en: ["Corridors", "Rocking chairs and hammocks under cane."] },
+  { es: ["Piscina", "Entre palmas, con las montañas enfrente."], en: ["Pool", "Among palms, facing the mountains."] },
+  { es: ["Sala y comedores", "Sofás, dos mesas adentro y una junto a la piscina."], en: ["Living and dining", "Sofas, two tables inside and one by the pool."] },
+  { es: ["Cocina", "Estufa con horno y doble lavaplatos."], en: ["Kitchen", "A stove with oven and a double sink."] },
+  { es: ["Billar", "En el corredor, junto al comedor exterior."], en: ["Pool table", "On the corridor, by the outdoor dining."] },
+  { es: ["Patio cubierto", "Baldosa y mosaico bajo techo traslúcido."], en: ["Covered courtyard", "Tile and mosaic under a clear roof."] },
+  { es: ["Glorieta", "Mesa para ocho en medio del prado."], en: ["Gazebo", "A table for eight out on the lawn."] },
+];
 
 const T = {
   es: {
+    type: "Qué quieres reservar", types: { finca: "Finca", pasadia: "Pasadía", evento: "Evento" },
+    llegada: "Llegada", salida: "Salida", fecha: "Fecha", tipoEvento: "Tipo de evento", personas: "Personas",
+    extras: "Extras", nota: "Algo más (opcional)", notaPh: "Mascotas, hora de llegada, una pregunta",
+    evTypes: { boda: "Boda", cumple: "Cumpleaños", empresa: "Empresa o retiro", familia: "Reunión familiar", otro: "Otro" },
+    submit: "Reservar por WhatsApp", submitEv: "Cotizar por WhatsApp",
+    fine: "No cobramos nada aquí.", less: "Menos personas", more: "Más personas",
     nights: n => `${n} ${n === 1 ? "noche" : "noches"}`, people: n => `${n} ${n === 1 ? "persona" : "personas"}`,
-    quote: "Precio por cotizar", estimate: "Estimado", perNight: "por noche", perPerson: "por persona",
-    errDates: "Elige la fecha de llegada y la de salida.", errOrder: "La salida tiene que ser después de la llegada.",
-    errDate: "Elige la fecha.", errName: "Escribe tu nombre.", errMin: n => `La estadía mínima es de ${n} noches.`,
-    errMax: n => `La finca recibe hasta ${n} personas.`, copied: "Copiamos tu reserva. Pégala en el chat de WhatsApp.",
-    bedrooms: "Habitaciones", bathrooms: "Baños", guests: "Huéspedes", guestsVal: n => `Hasta ${n}`, minN: "Estadía mínima",
-    pool: "Piscina", poolV: "Privada para tu grupo", games: "Juegos", gamesV: "Billar y prado", kitchen: "Cocina", kitchenV: "Equipada", parking: "Parqueadero", parkingV: "Dentro de la finca",
-    hours: "Horario", types: { finca: "la finca completa", pasadia: "un pasadía", evento: "un evento" },
-    evTypes: { boda: "boda", cumple: "cumpleaños", empresa: "evento de empresa o retiro", familia: "reunión familiar", otro: "evento" },
-    msg: d => {
-      let m = `Hola, Hacienda Mónaco. Quiero reservar ${d.typeLabel}.\n`;
-      if (d.tipo === "finca") m += `Llegada: ${d.llegada}\nSalida: ${d.salida} (${d.nightsLabel})\n`;
-      else m += `Fecha: ${d.fecha}\n`;
-      if (d.tipo === "evento") m += `Tipo: ${d.evLabel}\n`;
-      m += `Personas: ${d.personas}\n`;
-      if (d.extras.length) m += `Extras: ${d.extras.join(", ")}\n`;
-      if (d.estimate) m += `Estimado en la web: ${d.estimate}\n`;
-      m += `Nombre: ${d.nombre}\n`;
-      if (d.nota) m += `Nota: ${d.nota}\n`;
-      return m + "¿Tienen disponibilidad?";
-    },
+    quote: "Precio por cotizar",
+    errDates: "Elige la llegada y la salida.", errOrder: "La salida va después de la llegada.",
+    errDate: "Elige la fecha.", errMin: n => `La estadía mínima es de ${n} noches.`, errMax: n => `La finca recibe hasta ${n} personas.`,
+    copied: "Copiamos tu reserva. Pégala en el chat de WhatsApp.",
+    f: { bedrooms: "Habitaciones", bathrooms: "Baños", maxGuests: "Huéspedes", minNights: "Estadía mínima", price: "Precio", hours: "Horario", includes: "Incluye", eventMax: "Invitados" },
+    upTo: n => `Hasta ${n}`, perNight: "por noche", perPerson: "por persona",
+    msgType: { finca: "la finca completa", pasadia: "un pasadía", evento: "un evento" },
+    msg: d => [
+      `Hola, Hacienda Mónaco. Quiero reservar ${d.typeLabel}.`,
+      d.tipo === "finca" ? `Llegada: ${d.llegada}\nSalida: ${d.salida} (${d.nightsLabel})` : `Fecha: ${d.fecha}`,
+      d.tipo === "evento" && `Tipo: ${d.evLabel}`,
+      `Personas: ${d.personas}`,
+      d.extras.length && `Extras: ${d.extras.join(", ")}`,
+      d.estimate && `Estimado en la web: ${d.estimate}`,
+      d.nota && `Nota: ${d.nota}`,
+      "¿Tienen disponibilidad?",
+    ].filter(Boolean).join("\n"),
+    hello: "Hola, Hacienda Mónaco. Tengo una pregunta.",
+    gallery: "Fotos de la finca", close: "Cerrar", prev: "Anterior", next: "Siguiente", of: "de",
     locale: "es-CO",
   },
   en: {
+    type: "What to book", types: { finca: "Stay", pasadia: "Day pass", evento: "Event" },
+    llegada: "Check-in", salida: "Check-out", fecha: "Date", tipoEvento: "Type of event", personas: "Guests",
+    extras: "Extras", nota: "Anything else (optional)", notaPh: "Pets, arrival time, a question",
+    evTypes: { boda: "Wedding", cumple: "Birthday", empresa: "Company or retreat", familia: "Family gathering", otro: "Other" },
+    submit: "Book on WhatsApp", submitEv: "Get a quote on WhatsApp",
+    fine: "You pay nothing here.", less: "Fewer guests", more: "More guests",
     nights: n => `${n} ${n === 1 ? "night" : "nights"}`, people: n => `${n} ${n === 1 ? "guest" : "guests"}`,
-    quote: "Price on request", estimate: "Estimate", perNight: "per night", perPerson: "per person",
-    errDates: "Pick a check-in and a check-out date.", errOrder: "Check-out has to be after check-in.",
-    errDate: "Pick a date.", errName: "Add your name.", errMin: n => `Minimum stay is ${n} nights.`,
-    errMax: n => `The finca sleeps up to ${n} guests.`, copied: "We copied your booking. Paste it into the WhatsApp chat.",
-    bedrooms: "Bedrooms", bathrooms: "Bathrooms", guests: "Guests", guestsVal: n => `Up to ${n}`, minN: "Minimum stay",
-    pool: "Pool", poolV: "Private for your group", games: "Games", gamesV: "Pool table and lawn", kitchen: "Kitchen", kitchenV: "Fully equipped", parking: "Parking", parkingV: "Inside the finca",
-    hours: "Hours", types: { finca: "the whole finca", pasadia: "a day pass", evento: "an event" },
-    evTypes: { boda: "wedding", cumple: "birthday", empresa: "company event or retreat", familia: "family gathering", otro: "event" },
-    msg: d => {
-      let m = `Hi Hacienda Mónaco, I'd like to book ${d.typeLabel}.\n`;
-      if (d.tipo === "finca") m += `Check-in: ${d.llegada}\nCheck-out: ${d.salida} (${d.nightsLabel})\n`;
-      else m += `Date: ${d.fecha}\n`;
-      if (d.tipo === "evento") m += `Type: ${d.evLabel}\n`;
-      m += `Guests: ${d.personas}\n`;
-      if (d.extras.length) m += `Extras: ${d.extras.join(", ")}\n`;
-      if (d.estimate) m += `Website estimate: ${d.estimate}\n`;
-      m += `Name: ${d.nombre}\n`;
-      if (d.nota) m += `Note: ${d.nota}\n`;
-      return m + "Do you have availability?";
-    },
+    quote: "Price on request",
+    errDates: "Pick check-in and check-out.", errOrder: "Check-out comes after check-in.",
+    errDate: "Pick a date.", errMin: n => `Minimum stay is ${n} nights.`, errMax: n => `The finca sleeps up to ${n} guests.`,
+    copied: "We copied your booking. Paste it into the WhatsApp chat.",
+    f: { bedrooms: "Bedrooms", bathrooms: "Bathrooms", maxGuests: "Guests", minNights: "Minimum stay", price: "Price", hours: "Hours", includes: "Includes", eventMax: "Guests" },
+    upTo: n => `Up to ${n}`, perNight: "per night", perPerson: "per person",
+    msgType: { finca: "the whole finca", pasadia: "a day pass", evento: "an event" },
+    msg: d => [
+      `Hi Hacienda Mónaco, I'd like to book ${d.typeLabel}.`,
+      d.tipo === "finca" ? `Check-in: ${d.llegada}\nCheck-out: ${d.salida} (${d.nightsLabel})` : `Date: ${d.fecha}`,
+      d.tipo === "evento" && `Type: ${d.evLabel}`,
+      `Guests: ${d.personas}`,
+      d.extras.length && `Extras: ${d.extras.join(", ")}`,
+      d.estimate && `Website estimate: ${d.estimate}`,
+      d.nota && `Note: ${d.nota}`,
+      "Do you have availability?",
+    ].filter(Boolean).join("\n"),
+    hello: "Hi Hacienda Mónaco, I have a question.",
+    gallery: "Photos of the finca", close: "Close", prev: "Previous", next: "Next", of: "of",
     locale: "en-US",
   },
 };
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 let lang = "es";
+document.documentElement.classList.add("js");
 
-/* ---------- i18n ---------- */
-function applyLang(next) {
-  lang = next;
-  document.documentElement.lang = lang;
-  $$("[data-i18n]").forEach(el => {
-    if (!el.dataset.es) el.dataset.es = el.textContent;
-    el.textContent = lang === "en" ? (EN[el.dataset.i18n] ?? el.dataset.es) : el.dataset.es;
-  });
-  $$("[data-i18n-ph]").forEach(el => {
-    if (!el.dataset.esPh) el.dataset.esPh = el.placeholder;
-    el.placeholder = lang === "en" ? (EN[el.dataset.i18nPh] ?? el.dataset.esPh) : el.dataset.esPh;
-  });
-  const btn = $("#langToggle");
-  btn.textContent = lang === "en" ? "ES" : "EN";
-  btn.setAttribute("aria-label", lang === "en" ? "Cambiar a español" : "Change language to English");
-  try { localStorage.setItem("hm-lang", lang); } catch {}
-  renderExtras(); renderFacts(); renderPasadia(); updateSummary();
-}
-
-/* ---------- facts + pasadia info from CONFIG ---------- */
-function renderFacts() {
-  const t = T[lang], h = CONFIG.house, items = [];
-  if (h.bedrooms) items.push([t.bedrooms, h.bedrooms]);
-  if (h.bathrooms) items.push([t.bathrooms, h.bathrooms]);
-  if (h.maxGuests) items.push([t.guests, t.guestsVal(h.maxGuests)]);
-  if (h.minNights) items.push([t.minN, t.nights(h.minNights)]);
-  items.push([t.pool, t.poolV], [t.games, t.gamesV], [t.kitchen, t.kitchenV], [t.parking, t.parkingV]);
-  $("#factsList").innerHTML = items.map(([k, v]) => `<li><b>${k}</b>${v}</li>`).join("");
-}
-function renderPasadia() {
-  const p = CONFIG.pasadia, parts = [];
-  if (p.hours) parts.push(`${T[lang].hours}: ${p.hours}.`);
-  const inc = lang === "en" ? p.includesEn : p.includesEs;
-  if (inc) parts.push(inc);
-  $("#pasadiaInfo").textContent = parts.join(" ");
-}
-
-/* ---------- booking form ---------- */
-const form = $("#reservar");
-const tipo = () => form.tipo.value;
-
-function renderExtras() {
-  const box = $("#extras");
-  const checked = new Set($$("input:checked", box).map(i => i.value));
-  box.innerHTML = CONFIG.extras.filter(x => x.for.includes(tipo())).map(x =>
-    `<label><input type="checkbox" name="extra" value="${x.id}" ${checked.has(x.id) ? "checked" : ""}>${lang === "en" ? x.en : x.es}</label>`).join("");
-}
-
-function showFor(t) {
-  $$("[data-show]", form).forEach(el => { el.hidden = !el.dataset.show.split(" ").includes(t); });
-  renderExtras(); updateSummary();
-}
-
-function nights() {
-  const a = form.llegada.value, b = form.salida.value;
-  if (!a || !b) return 0;
-  return Math.round((new Date(b) - new Date(a)) / 864e5);
-}
 const money = n => new Intl.NumberFormat(T[lang].locale, { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
+const todayIso = (() => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); })();
+const waLink = text => CONFIG.whatsappNumber
+  ? `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`
+  : CONFIG.whatsappFallback;
 
-function estimate() {
-  const p = CONFIG.prices, n = nights(), ppl = +form.personas.value || 0;
-  if (tipo() === "finca" && p.fincaPerNight && n > 0) return money(p.fincaPerNight * n);
-  if (tipo() === "pasadia" && p.pasadiaPerPerson && ppl > 0) return money(p.pasadiaPerPerson * ppl);
+/* ---------- booking forms ---------- */
+const forms = []; // { el, full, state }
+
+function formHTML(id, full, st) {
+  const t = T[lang], ty = st.tipo;
+  const seg = Object.keys(t.types).map(k =>
+    `<div class="seg-opt"><input type="radio" name="tipo" id="${id}-${k}" value="${k}" ${k === ty ? "checked" : ""}><label for="${id}-${k}">${t.types[k]}</label></div>`).join("");
+  const dates = ty === "finca"
+    ? `<div class="bk-row">
+        <label class="field"><span>${t.llegada}</span><input type="date" name="llegada" min="${todayIso}" value="${st.llegada}"></label>
+        <label class="field"><span>${t.salida}</span><input type="date" name="salida" min="${st.llegada || todayIso}" value="${st.salida}"></label>
+       </div>`
+    : `<div class="bk-row">
+        <label class="field"><span>${t.fecha}</span><input type="date" name="fecha" min="${todayIso}" value="${st.fecha}"></label>
+        ${ty === "evento"
+          ? `<label class="field"><span>${t.tipoEvento}</span><select name="tipoEvento">${Object.entries(t.evTypes).map(([k, v]) => `<option value="${k}" ${k === st.tipoEvento ? "selected" : ""}>${v}</option>`).join("")}</select></label>`
+          : stepper(t, st)}
+       </div>`;
+  const ppl = ty === "pasadia" ? "" : `<div class="bk-row">${stepper(t, st)}</div>`;
+  const ex = CONFIG.extras.filter(x => x.for.includes(ty));
+  const extras = full && ex.length
+    ? `<fieldset class="extras"><legend class="visually-hidden">${t.extras}</legend>${ex.map(x =>
+        `<label><input type="checkbox" name="extra" value="${x.id}" ${st.extras.includes(x.id) ? "checked" : ""}>${esc(x[lang])}</label>`).join("")}</fieldset>` : "";
+  const note = full
+    ? `<label class="field"><span>${t.nota}</span><textarea name="nota" rows="2" placeholder="${t.notaPh}">${esc(st.nota)}</textarea></label>` : "";
+  return `<form class="bk" novalidate>
+    <fieldset class="seg"><legend>${t.type}</legend>${seg}</fieldset>
+    ${dates}${ppl}${extras}${note}
+    <div class="bk-sum" aria-live="polite"></div>
+    <p class="bk-err" role="alert" hidden></p>
+    <button class="btn btn--primary btn--block" type="submit"><span class="ico ico--wa" aria-hidden="true"></span>${ty === "evento" ? t.submitEv : t.submit}</button>
+    <p class="bk-fine">${t.fine}</p>
+  </form>`;
+}
+function stepper(t, st) {
+  return `<label class="field"><span>${t.personas}</span><span class="stepper">
+    <button type="button" data-step="-1" aria-label="${t.less}">−</button>
+    <input type="number" name="personas" value="${st.personas}" min="1" inputmode="numeric">
+    <button type="button" data-step="1" aria-label="${t.more}">+</button></span></label>`;
+}
+
+function nights(st) {
+  if (!st.llegada || !st.salida) return 0;
+  return Math.round((new Date(st.salida) - new Date(st.llegada)) / 864e5);
+}
+function estimate(st) {
+  const p = CONFIG.prices, n = nights(st);
+  if (st.tipo === "finca" && p.fincaPerNight && n > 0) return money(p.fincaPerNight * n);
+  if (st.tipo === "pasadia" && p.pasadiaPerPerson && st.personas > 0) return money(p.pasadiaPerPerson * st.personas);
   return "";
 }
+function summary(f) {
+  const t = T[lang], st = f.state, bits = [];
+  if (st.tipo === "finca" && nights(st) > 0) bits.push(t.nights(nights(st)));
+  bits.push(t.people(st.personas));
+  const est = estimate(st);
+  $(".bk-sum", f.el).innerHTML = `<span>${bits.join(", ")}</span>${est ? `<span class="figure">${est}</span>` : `<span>${t.quote}</span>`}`;
+}
 
-function updateSummary() {
-  const t = T[lang], ppl = +form.personas.value || 0, bits = [];
-  if (tipo() === "finca" && nights() > 0) bits.push(t.nights(nights()));
-  if (ppl) bits.push(t.people(ppl));
-  const est = estimate();
-  $("#summary").innerHTML = bits.length
-    ? `${bits.join(" · ")}<br>${est ? `${t.estimate}: <strong>${est}</strong>` : t.quote}` : "";
+function render(f) {
+  const id = f.el.dataset.booking;
+  f.el.innerHTML = formHTML(id, f.full, f.state);
+  summary(f);
+}
+
+function readInto(f) {
+  const form = $("form", f.el), st = f.state;
+  ["llegada", "salida", "fecha", "tipoEvento", "nota"].forEach(n => { if (form[n]) st[n] = form[n].value; });
+  if (form.personas) st.personas = Math.max(1, parseInt(form.personas.value, 10) || 1);
+  st.extras = $$("input[name=extra]:checked", form).map(i => i.value);
 }
 
 function fmtDate(v) {
@@ -222,18 +226,17 @@ function fmtDate(v) {
   return new Date(y, m - 1, d).toLocaleDateString(T[lang].locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 }
 
-function validate() {
-  const t = T[lang], h = CONFIG.house;
+function validate(f) {
+  const t = T[lang], st = f.state, h = CONFIG.house, form = $("form", f.el);
   $$("[aria-invalid]", form).forEach(el => el.removeAttribute("aria-invalid"));
-  const bad = (el, msg) => { el.setAttribute("aria-invalid", "true"); el.focus(); return msg; };
-  if (tipo() === "finca") {
-    if (!form.llegada.value) return bad(form.llegada, t.errDates);
-    if (!form.salida.value) return bad(form.salida, t.errDates);
-    if (nights() < 1) return bad(form.salida, t.errOrder);
-    if (h.minNights && nights() < h.minNights) return bad(form.salida, t.errMin(h.minNights));
-    if (h.maxGuests && +form.personas.value > h.maxGuests) return bad(form.personas, t.errMax(h.maxGuests));
-  } else if (!form.fecha.value) return bad(form.fecha, t.errDate);
-  if (!form.nombre.value.trim()) return bad(form.nombre, t.errName);
+  const bad = (name, msg) => { const el = form[name]; if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); } return msg; };
+  if (st.tipo === "finca") {
+    if (!st.llegada) return bad("llegada", t.errDates);
+    if (!st.salida) return bad("salida", t.errDates);
+    if (nights(st) < 1) return bad("salida", t.errOrder);
+    if (h.minNights && nights(st) < h.minNights) return bad("salida", t.errMin(h.minNights));
+    if (h.maxGuests && st.personas > h.maxGuests) return bad("personas", t.errMax(h.maxGuests));
+  } else if (!st.fecha) return bad("fecha", t.errDate);
   return "";
 }
 
@@ -243,60 +246,103 @@ function toast(msg) {
   clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 6000);
 }
 
-function waLink(text) {
-  return CONFIG.whatsappNumber
-    ? `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`
-    : CONFIG.whatsappFallback;
-}
-
-form.addEventListener("submit", async e => {
-  e.preventDefault();
-  const err = validate(), box = $("#formError");
+async function submit(f) {
+  readInto(f);
+  const err = validate(f), box = $(".bk-err", f.el);
   box.hidden = !err; box.textContent = err;
   if (err) return;
-  const t = T[lang], ty = tipo();
+  const t = T[lang], st = f.state;
   const text = t.msg({
-    tipo: ty, typeLabel: t.types[ty],
-    llegada: fmtDate(form.llegada.value), salida: fmtDate(form.salida.value), nightsLabel: t.nights(nights()),
-    fecha: fmtDate(form.fecha.value), evLabel: t.evTypes[form.tipoEvento.value],
-    personas: form.personas.value,
-    extras: $$("input[name=extra]:checked", form).map(i => CONFIG.extras.find(x => x.id === i.value)[lang]),
-    estimate: estimate(), nombre: form.nombre.value.trim(), nota: form.nota.value.trim(),
+    tipo: st.tipo, typeLabel: t.msgType[st.tipo],
+    llegada: fmtDate(st.llegada), salida: fmtDate(st.salida), nightsLabel: t.nights(nights(st)),
+    fecha: fmtDate(st.fecha), evLabel: t.evTypes[st.tipoEvento].toLowerCase(),
+    personas: st.personas,
+    extras: st.extras.map(id => CONFIG.extras.find(x => x.id === id)?.[lang]).filter(Boolean),
+    estimate: estimate(st), nota: (st.nota || "").trim(),
   });
   if (!CONFIG.whatsappNumber) {
     try { await navigator.clipboard.writeText(text); toast(t.copied); } catch {}
   }
   window.open(waLink(text), "_blank", "noopener");
-});
+}
 
-form.addEventListener("change", e => { if (e.target.name === "tipo") showFor(tipo()); else updateSummary(); });
-form.addEventListener("input", updateSummary);
-$$("[data-step]", form).forEach(b => b.addEventListener("click", () => {
-  const i = form.personas;
-  i.value = Math.max(1, (+i.value || 0) + +b.dataset.step);
-  updateSummary();
-}));
+function mountForm(el) {
+  const f = { el, full: el.dataset.booking === "full", state: { tipo: "finca", llegada: "", salida: "", fecha: "", tipoEvento: "boda", personas: 10, nota: "", extras: [] } };
+  forms.push(f);
+  el.addEventListener("change", e => {
+    if (e.target.name === "tipo") { readInto(f); f.state.tipo = e.target.value; render(f); $(`input[name=tipo][value=${f.state.tipo}]`, el).focus(); return; }
+    if (e.target.name === "llegada") {
+      readInto(f);
+      if (f.state.llegada) {
+        const d = new Date(f.state.llegada); d.setDate(d.getDate() + 1);
+        const next = d.toISOString().slice(0, 10), out = $("form", el).salida;
+        out.min = next;
+        if (!f.state.salida || f.state.salida < next) { out.value = next; f.state.salida = next; }
+      }
+    }
+    readInto(f); summary(f);
+  });
+  el.addEventListener("input", () => { readInto(f); summary(f); });
+  el.addEventListener("click", e => {
+    const b = e.target.closest("[data-step]"); if (!b) return;
+    const i = $("form", el).personas;
+    i.value = Math.max(1, (parseInt(i.value, 10) || 0) + +b.dataset.step);
+    readInto(f); summary(f);
+  });
+  el.addEventListener("submit", e => { e.preventDefault(); submit(f); });
+  render(f);
+}
+$$("[data-booking]").forEach(mountForm);
 
-// dates: no past days, check-out follows check-in
-const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-const iso = today.toISOString().slice(0, 10);
-[form.llegada, form.salida, form.fecha].forEach(i => { i.min = iso; });
-form.llegada.addEventListener("change", () => {
-  if (!form.llegada.value) return;
-  const d = new Date(form.llegada.value); d.setDate(d.getDate() + 1);
-  const next = d.toISOString().slice(0, 10);
-  form.salida.min = next;
-  if (!form.salida.value || form.salida.value < next) form.salida.value = next;
-  updateSummary();
-});
-
-// section buttons pre-select the booking type
+// plan buttons pick the type in the closing form
 $$("[data-pick]").forEach(a => a.addEventListener("click", () => {
-  const r = $(`input[name=tipo][value=${a.dataset.pick}]`, form);
-  r.checked = true; showFor(a.dataset.pick);
+  const f = forms.find(x => x.full);
+  readInto(f); f.state.tipo = a.dataset.pick; render(f);
 }));
 
-/* ---------- gallery + lightbox ---------- */
+/* ---------- index + facts from CONFIG ---------- */
+function renderSpaces() {
+  $("#spaces").innerHTML = SPACES.map(s => {
+    const [name, line] = s[lang], c = s.count?.();
+    return `<li><span class="name">${c ? `<span class="figure">${c}</span> ` : ""}${name}</span><span class="line">${line}</span></li>`;
+  }).join("");
+}
+function renderFacts() {
+  const t = T[lang], h = CONFIG.house, p = CONFIG.prices, pa = CONFIG.pasadia;
+  const rows = {
+    finca: [
+      h.bedrooms && [t.f.bedrooms, h.bedrooms], h.bathrooms && [t.f.bathrooms, h.bathrooms],
+      h.maxGuests && [t.f.maxGuests, t.upTo(h.maxGuests)], h.minNights && [t.f.minNights, t.nights(h.minNights)],
+      p.fincaPerNight && [t.f.price, `${money(p.fincaPerNight)} ${t.perNight}`],
+    ],
+    pasadia: [
+      pa.hours && [t.f.hours, pa.hours], (lang === "en" ? pa.includesEn : pa.includesEs) && [t.f.includes, lang === "en" ? pa.includesEn : pa.includesEs],
+      p.pasadiaPerPerson && [t.f.price, `${money(p.pasadiaPerPerson)} ${t.perPerson}`],
+    ],
+    evento: [CONFIG.eventMaxGuests && [t.f.eventMax, t.upTo(CONFIG.eventMaxGuests)]],
+  };
+  $$("[data-facts]").forEach(dl => {
+    dl.innerHTML = rows[dl.dataset.facts].filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+  });
+}
+
+/* ---------- switcher ---------- */
+const tabs = $$("[role=tab]"), panels = $$("[role=tabpanel]");
+function selectTab(tab, focus) {
+  tabs.forEach(t => { const on = t === tab; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
+  panels.forEach(p => { p.hidden = p.id !== tab.getAttribute("aria-controls"); });
+  if (focus) tab.focus();
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => selectTab(tab));
+  tab.addEventListener("keydown", e => {
+    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (d) { e.preventDefault(); selectTab(tabs[(i + d + tabs.length) % tabs.length], true); }
+  });
+});
+selectTab(tabs[0]);
+
+/* ---------- gallery ---------- */
 const PHOTOS = [
   "piscina-palmas", "corredor-mecedoras", "patio-largo", "sala", "glorieta", "habitacion-king",
   "kiosko-comedor-piscina", "corredor-jardin", "comedor", "hamacas", "habitacion-doble-cuadro", "billar-jardin",
@@ -305,14 +351,16 @@ const PHOTOS = [
   "corredor-banca", "bano", "patio-entrada", "habitacion-sencilla", "corredor-mecedoras-2", "bano-lavamanos",
   "habitacion-sencilla-jardin", "patio-entrada-2", "billar-corredor", "patio-largo-2",
 ];
-const alt = n => "Hacienda Mónaco, " + n.replace(/-\d$/, "").replace(/-/g, " ");
-$("#gal").innerHTML = PHOTOS.map((n, i) =>
-  `<button type="button" data-i="${i}"><img loading="lazy" src="img/${n}-480.webp" width="480" height="640" alt="${alt(n)}"></button>`).join("");
-
 const lb = $("#lightbox"), lbImg = $("img", lb);
 let cur = 0;
-const show = i => { cur = (i + PHOTOS.length) % PHOTOS.length; lbImg.src = `img/${PHOTOS[cur]}-1440.webp`; lbImg.alt = alt(PHOTOS[cur]); };
-$("#gal").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; show(+b.dataset.i); lb.showModal(); });
+const altFor = n => `Hacienda Mónaco, ${n.replace(/-\d$/, "").replace(/-/g, " ")}`;
+function show(i) {
+  cur = (i + PHOTOS.length) % PHOTOS.length;
+  lbImg.src = `img/${PHOTOS[cur]}-1440.webp`; lbImg.alt = altFor(PHOTOS[cur]);
+  $(".lb-count", lb).textContent = `${cur + 1} ${T[lang].of} ${PHOTOS.length}`;
+  new Image().src = `img/${PHOTOS[(cur + 1) % PHOTOS.length]}-1440.webp`;
+}
+$$("[data-gallery]").forEach(b => b.addEventListener("click", () => { show(0); lb.showModal(); }));
 $(".lb-close", lb).onclick = () => lb.close();
 $(".lb-prev", lb).onclick = () => show(cur - 1);
 $(".lb-next", lb).onclick = () => show(cur + 1);
@@ -326,21 +374,34 @@ let sx = 0;
 lb.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
 lb.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); });
 
-/* ---------- links ---------- */
-$("#mapsLink").href = CONFIG.links.maps;
-$("#lnkIg").href = CONFIG.links.instagram;
-$("#lnkFb").href = CONFIG.links.facebook;
-$("#lnkYt").href = CONFIG.links.youtube;
-const plainWa = () => waLink(lang === "en" ? "Hi Hacienda Mónaco, I have a question." : "Hola, Hacienda Mónaco. Tengo una pregunta.");
-["#lnkWa", "#mbarWa"].forEach(s => $(s).addEventListener("click", e => { e.currentTarget.href = plainWa(); }));
-$("#lnkWa").href = $("#mbarWa").href = CONFIG.whatsappFallback;
-
-/* ---------- start ---------- */
+/* ---------- i18n ---------- */
+function applyLang(next) {
+  lang = next;
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  $$("[data-i18n]").forEach(el => {
+    if (el.dataset.es == null) el.dataset.es = el.textContent;
+    el.textContent = lang === "en" ? (EN[el.dataset.i18n] ?? el.dataset.es) : el.dataset.es;
+  });
+  const btn = $("#langToggle");
+  btn.textContent = lang === "en" ? "ES" : "EN";
+  btn.lang = lang === "en" ? "es" : "en";
+  btn.setAttribute("aria-label", lang === "en" ? "Cambiar a español" : "Change language to English");
+  lb.setAttribute("aria-label", t.gallery);
+  $(".lb-close", lb).setAttribute("aria-label", t.close);
+  $(".lb-prev", lb).setAttribute("aria-label", t.prev);
+  $(".lb-next", lb).setAttribute("aria-label", t.next);
+  $$(".wa-link").forEach(a => { a.href = waLink(t.hello); });
+  forms.forEach(f => { if ($("form", f.el)) readInto(f); render(f); });
+  renderSpaces(); renderFacts();
+  try { localStorage.setItem("hm-lang", lang); } catch {}
+}
 $("#langToggle").addEventListener("click", () => applyLang(lang === "en" ? "es" : "en"));
+$("#mapsLink").href = CONFIG.links.maps;
+
 let start = "es";
 try {
   const q = new URLSearchParams(location.search).get("lang");
   start = q || localStorage.getItem("hm-lang") || (navigator.language.toLowerCase().startsWith("es") ? "es" : "en");
 } catch {}
-showFor(tipo());
 applyLang(start === "en" ? "en" : "es");
