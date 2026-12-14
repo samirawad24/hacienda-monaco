@@ -42,11 +42,21 @@ const CONFIG = {
 
 const EN = {
   "skip": "Skip to booking",
-  "nav.casa": "The house", "nav.planes": "Stays", "nav.llegar": "Getting here", "nav.fotos": "Photos",
+  "nav.finca": "The finca", "nav.cafe": "Coffee", "nav.naturaleza": "Flowers and birds", "nav.casa": "The house", "nav.planes": "Stays",
+  "nav.llegar": "Getting here", "nav.fotos": "Photos", "nav.menu": "Menu",
   "cta.book": "Book", "cta.quote": "Get an event quote", "cta.fotos": "See all 34 photos",
-  "hero.h": "The whole finca, just for your group.",
-  "hero.lead": "A hacienda house with a pool and lawns, 10 km from Pereira.",
-  "bleed.cap": "The rocking-chair corridor looks out on the garden and the pool.",
+  "hero.h": "Leave the noise in the city.",
+  "hero.lead": "A former coffee finca 10 km from Pereira, just for your group.",
+  "es.h": "You wake to birdsong, swim under palms and end the day with coffee you saw grow.",
+  "cf.h": "From the coffee tree to your cup",
+  "cf.lead": "Hacienda Mónaco was a coffee finca. On the tour we show you how coffee is made.",
+  "cf.s1": "The tree", "cf.p1": "Coffee starts as a cherry that ripens from green to red.",
+  "cf.s2": "The harvest", "cf.p2": "Pickers choose only the ripe cherries, by hand.",
+  "cf.s3": "The roast", "cf.p3": "The dried bean meets the fire and takes on its color and smell.",
+  "cf.s4": "The cup", "cf.p4": "Then a tinto on the corridor, looking at the mountains.",
+  "nt.h": "Flowers and birds of the coffee region",
+  "nt.lead": "We walk the garden with you and show you the tropical flowers and the birds that come to feed on them.",
+  "nt.c1": "Hummingbird", "nt.c2": "Heliconia", "nt.c3": "Toucanet",
   "idx.h": "What's in the house",
   "pl.h": "Choose how to come",
   "tab.finca": "Stay", "tab.pasadia": "Day pass", "tab.evento": "Event",
@@ -55,13 +65,13 @@ const EN = {
   "room.1": "Large double bed", "room.2": "Wooden bed and wardrobe", "room.3": "Private bathroom", "room.4": "Two beds and a desk",
   "room.5": "Two single beds", "room.6": "Single with a window", "room.7": "Opens onto the corridor",
   "pas.h": "A day of pool and lawns",
-  "pas.p": "Arrive in the morning, swim, eat lunch in the covered dining area by the pool and head back to Pereira in the afternoon.",
+  "pas.p": "Arrive in the morning, swim, have lunch by the pool and head back to Pereira in the afternoon.",
   "ev.h": "Weddings, birthdays and company days",
-  "ev.p": "The covered courtyard handles the rain, the lawn takes the ceremony and the corridor takes the party. Tell us the date and how many guests you expect.",
+  "ev.p": "The covered courtyard handles the rain, the lawn takes the ceremony and the corridor takes the party.",
   "ll.h": "Getting here", "ll.d1": "Distance", "ll.v1": "10 km from Pereira, Risaralda", "ll.d2": "Parking", "ll.v2": "Inside the finca",
   "ll.d3": "Exact location", "ll.v3": "We send it on WhatsApp once you confirm.", "ll.maps": "Open in Google Maps",
   "rs.h": "Save your date", "rs.lead": "We reply on WhatsApp with availability and price.",
-  "foot.loc": "Pereira, Risaralda, Colombia",
+  "foot.loc": "Pereira, Risaralda, Colombia", "foot.credits": "Coffee, flower and bird photos:",
 };
 
 const SPACES = [
@@ -102,7 +112,7 @@ const T = {
       "¿Tienen disponibilidad?",
     ].filter(Boolean).join("\n"),
     hello: "Hola, Hacienda Mónaco. Tengo una pregunta.",
-    gallery: "Fotos de la finca", close: "Cerrar", prev: "Anterior", next: "Siguiente", of: "de",
+    gallery: "Fotos de la finca", close: "Cerrar", prev: "Anterior", next: "Siguiente", of: "de", pause: "Pausar fotos", play: "Reanudar fotos", photo: "Foto", closeMenu: "Cerrar menú", plan: "Plan",
     locale: "es-CO",
   },
   en: {
@@ -131,7 +141,7 @@ const T = {
       "Do you have availability?",
     ].filter(Boolean).join("\n"),
     hello: "Hi Hacienda Mónaco, I have a question.",
-    gallery: "Photos of the finca", close: "Close", prev: "Previous", next: "Next", of: "of",
+    gallery: "Photos of the finca", close: "Close", prev: "Previous", next: "Next", of: "of", pause: "Pause photos", play: "Play photos", photo: "Photo", closeMenu: "Close menu", plan: "Plan",
     locale: "en-US",
   },
 };
@@ -151,8 +161,17 @@ const waLink = text => CONFIG.whatsappNumber
 /* ---------- booking forms ---------- */
 const forms = []; // { el, full, state }
 
-function formHTML(id, full, st) {
+function formHTML(id, full, st, bar) {
   const t = T[lang], ty = st.tipo;
+  if (bar) {
+    const sel = `<label class="field"><span>${t.plan}</span><select name="tipo">${Object.keys(t.types).map(k => `<option value="${k}" ${k === ty ? "selected" : ""}>${t.types[k]}</option>`).join("")}</select></label>`;
+    const d = ty === "finca"
+      ? `<div class="bk-dates"><label class="field"><span>${t.llegada}</span><input type="date" name="llegada" min="${todayIso}" value="${st.llegada}"></label><label class="field"><span>${t.salida}</span><input type="date" name="salida" min="${st.llegada || todayIso}" value="${st.salida}"></label></div>`
+      : `<label class="field"><span>${t.fecha}</span><input type="date" name="fecha" min="${todayIso}" value="${st.fecha}"></label>`;
+    return `<form class="bk" novalidate>${sel}${d}${stepper(t, st)}
+      <button class="btn btn--primary btn--block" type="submit"><span class="ico ico--wa" aria-hidden="true"></span>${ty === "evento" ? t.submitEv : t.submit}</button>
+      <div class="bk-sum" aria-live="polite"></div><p class="bk-err" role="alert" hidden></p></form>`;
+  }
   const seg = Object.keys(t.types).map(k =>
     `<div class="seg-opt"><input type="radio" name="tipo" id="${id}-${k}" value="${k}" ${k === ty ? "checked" : ""}><label for="${id}-${k}">${t.types[k]}</label></div>`).join("");
   const dates = ty === "finca"
@@ -209,7 +228,7 @@ function summary(f) {
 
 function render(f) {
   const id = f.el.dataset.booking;
-  f.el.innerHTML = formHTML(id, f.full, f.state);
+  f.el.innerHTML = formHTML(id, f.full, f.state, f.bar);
   summary(f);
 }
 
@@ -267,10 +286,10 @@ async function submit(f) {
 }
 
 function mountForm(el) {
-  const f = { el, full: el.dataset.booking === "full", state: { tipo: "finca", llegada: "", salida: "", fecha: "", tipoEvento: "boda", personas: 10, nota: "", extras: [] } };
+  const f = { el, full: el.dataset.booking === "full", bar: el.dataset.booking === "bar", state: { tipo: "finca", llegada: "", salida: "", fecha: "", tipoEvento: "boda", personas: 10, nota: "", extras: [] } };
   forms.push(f);
   el.addEventListener("change", e => {
-    if (e.target.name === "tipo") { readInto(f); f.state.tipo = e.target.value; render(f); $(`input[name=tipo][value=${f.state.tipo}]`, el).focus(); return; }
+    if (e.target.name === "tipo") { readInto(f); f.state.tipo = e.target.value; render(f); $(`[name=tipo]${f.bar ? "" : `[value=${f.state.tipo}]`}`, el).focus(); return; }
     if (e.target.name === "llegada") {
       readInto(f);
       if (f.state.llegada) {
@@ -374,6 +393,71 @@ let sx = 0;
 lb.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
 lb.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); });
 
+/* ---------- motion helpers ---------- */
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- hero slideshow ---------- */
+const hero = $(".hero"), slides = $$(".slide"), dots = $(".slide-dots"), pauseBtn = $(".slide-pause");
+let si = 0, timer = null, paused = still;
+slides.forEach((s, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.addEventListener("click", () => { go(i); restart(); });
+  dots.append(b);
+});
+function go(i) {
+  si = (i + slides.length) % slides.length;
+  slides.forEach((s, k) => s.classList.toggle("is-on", k === si));
+  $$("button", dots).forEach((b, k) => {
+    b.removeAttribute("aria-current");
+    if (k === si) { void b.offsetWidth; b.setAttribute("aria-current", "true"); }
+  });
+  $(".slide-name").textContent = slides[si].dataset[lang];
+  const next = $("img", slides[(si + 1) % slides.length]); next.loading = "eager";
+}
+function restart() { clearInterval(timer); if (!paused) timer = setInterval(() => go(si + 1), 6000); }
+function setPaused(v) {
+  paused = v; hero.classList.toggle("is-paused", v);
+  const t = T[lang];
+  pauseBtn.setAttribute("aria-label", v ? t.play : t.pause);
+  $(".ico", pauseBtn).className = `ico ${v ? "ico--play" : "ico--pause"}`;
+  if (v) clearInterval(timer); else { go(si + 1); restart(); }
+}
+pauseBtn.addEventListener("click", () => setPaused(!paused));
+document.addEventListener("visibilitychange", () => { if (document.hidden) clearInterval(timer); else restart(); });
+new IntersectionObserver(([e]) => { if (!e.isIntersecting) clearInterval(timer); else restart(); }).observe(hero);
+
+/* ---------- nav and mobile bar ---------- */
+const nav = $("#nav"), mbar = $(".mbar");
+new IntersectionObserver(([e]) => {
+  nav.classList.toggle("is-solid", !e.isIntersecting);
+  mbar.classList.toggle("is-on", !e.isIntersecting);
+}, { rootMargin: "-80px 0px 0px 0px", threshold: 0.12 }).observe(hero);
+
+/* ---------- menu ---------- */
+const menu = $("#menu");
+$("#menuOpen").addEventListener("click", () => menu.showModal());
+$(".menu-close", menu).addEventListener("click", () => menu.close());
+menu.addEventListener("click", e => {
+  const link = e.target.closest("a[href^='#'], [data-gallery]");
+  if (link) menu.close();
+});
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
+$$("[data-reveal]").forEach(el => io.observe(el));
+
+/* ---------- coffee story ---------- */
+const steps = $$(".step"), stageImgs = $$(".story-img");
+const so = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const i = +e.target.dataset.stepI;
+  steps.forEach((s, k) => s.classList.toggle("is-on", k === i));
+  stageImgs.forEach((s, k) => s.classList.toggle("is-on", k === i));
+}), { rootMargin: "-45% 0px -45% 0px" });
+steps.forEach(s => so.observe(s));
+stageImgs.forEach(f => { $("img", f).loading = "eager"; });
+
 /* ---------- i18n ---------- */
 function applyLang(next) {
   lang = next;
@@ -392,6 +476,10 @@ function applyLang(next) {
   $(".lb-prev", lb).setAttribute("aria-label", t.prev);
   $(".lb-next", lb).setAttribute("aria-label", t.next);
   $$(".wa-link").forEach(a => { a.href = waLink(t.hello); });
+  $(".slide-name").textContent = slides[si].dataset[lang];
+  $$("button", dots).forEach((b, k) => b.setAttribute("aria-label", `${t.photo}: ${slides[k].dataset[lang]}`));
+  pauseBtn.setAttribute("aria-label", paused ? t.play : t.pause);
+  $(".menu-close", menu).setAttribute("aria-label", t.closeMenu);
   forms.forEach(f => { if ($("form", f.el)) readInto(f); render(f); });
   renderSpaces(); renderFacts();
   try { localStorage.setItem("hm-lang", lang); } catch {}
@@ -405,3 +493,4 @@ try {
   start = q || localStorage.getItem("hm-lang") || (navigator.language.toLowerCase().startsWith("es") ? "es" : "en");
 } catch {}
 applyLang(start === "en" ? "en" : "es");
+go(0); if (paused) setPaused(true); else restart();

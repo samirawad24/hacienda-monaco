@@ -4,65 +4,135 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Hacienda Mónaco · Finca para alquilar en Pereira, pasadías y eventos</title>
-<meta name="description" content="Alquila Hacienda Mónaco completa, ven a pasar el día o celebra tu evento a 10 km de Pereira. Elige tu fecha y confirma por WhatsApp.">
+<title>Hacienda Mónaco · Finca cafetera para alquilar cerca de Pereira</title>
+<meta name="description" content="Antigua finca cafetera a 10 km de Pereira. Alquílala completa, ven de pasadía o celebra tu evento. Recorrido del café, flores y aves. Reserva por WhatsApp.">
 <meta name="theme-color" content="#0f2a1e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hacienda Mónaco, Pereira">
-<meta property="og:description" content="Toda la finca para tu grupo, pasadías y eventos a 10 km de Pereira. Reserva por WhatsApp.">
+<meta property="og:description" content="Antigua finca cafetera a 10 km de Pereira, solo para tu grupo. Reserva por WhatsApp.">
 <meta property="og:image" content="img/piscina-palmas-960.webp">
 <link rel="preload" href="fonts/xn7gYHE41ni1AdIRggexSg.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/piscina-palmas-1440.webp" imagesrcset="img/piscina-palmas-960.webp 960w, img/piscina-palmas-1440.webp 1200w" imagesizes="100vw">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Hacienda Mónaco","description":"Finca de recreo para alquilar completa, pasadías y eventos a 10 km de Pereira, Risaralda.","image":"img/piscina-palmas-1440.webp","address":{"@type":"PostalAddress","addressLocality":"Pereira","addressRegion":"Risaralda","addressCountry":"CO"},"hasMap":"https://maps.app.goo.gl/Rs2EHXrqJMfVN9T86","amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscina","value":true},{"@type":"LocationFeatureSpecification","name":"Parqueadero","value":true},{"@type":"LocationFeatureSpecification","name":"Cocina","value":true},{"@type":"LocationFeatureSpecification","name":"Mesa de billar","value":true}],"sameAs":["https://www.instagram.com/_haciendamonaco","https://www.facebook.com/haciendamonacopereira/","https://www.youtube.com/@Monaco_pereira"]}
+{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Hacienda Mónaco","description":"Antigua finca cafetera para alquilar completa, pasadías y eventos a 10 km de Pereira, Risaralda. Recorrido del café, flores tropicales y aves.","image":"img/piscina-palmas-1440.webp","address":{"@type":"PostalAddress","addressLocality":"Pereira","addressRegion":"Risaralda","addressCountry":"CO"},"hasMap":"https://maps.app.goo.gl/Rs2EHXrqJMfVN9T86","amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscina","value":true},{"@type":"LocationFeatureSpecification","name":"Parqueadero","value":true},{"@type":"LocationFeatureSpecification","name":"Cocina","value":true},{"@type":"LocationFeatureSpecification","name":"Mesa de billar","value":true},{"@type":"LocationFeatureSpecification","name":"Recorrido del café","value":true}],"sameAs":["https://www.instagram.com/_haciendamonaco","https://www.facebook.com/haciendamonacopereira/","https://www.youtube.com/@Monaco_pereira"]}
 </script>
 </head>
 <body>
 <a class="skip" href="#reservar" data-i18n="skip">Ir a reservar</a>
 
-<header class="nav">
+<header class="nav" id="nav">
   <div class="container nav-row">
     <a class="wordmark" href="#inicio">Hacienda Mónaco</a>
     <nav class="nav-links" aria-label="Principal">
+      <a href="#cafe" data-i18n="nav.cafe">El café</a>
+      <a href="#naturaleza" data-i18n="nav.naturaleza">Flores y aves</a>
       <a href="#casa" data-i18n="nav.casa">La casa</a>
       <a href="#planes" data-i18n="nav.planes">Planes</a>
-      <a href="#llegar" data-i18n="nav.llegar">Cómo llegar</a>
-      <button type="button" class="link-btn" data-gallery data-i18n="nav.fotos">Fotos</button>
     </nav>
     <div class="nav-actions">
       <button class="lang" type="button" id="langToggle" lang="en" aria-label="Change language to English">EN</button>
-      <a class="btn btn--primary btn--sm" href="#reservar" data-i18n="cta.book">Reservar</a>
+      <a class="btn btn--primary btn--sm nav-book" href="#reservar" data-i18n="cta.book">Reservar</a>
+      <button class="menu-btn" type="button" id="menuOpen" aria-haspopup="dialog" aria-controls="menu"><span class="ico ico--list" aria-hidden="true"></span><span data-i18n="nav.menu">Menú</span></button>
     </div>
   </div>
 </header>
 
 <main>
 <section class="hero" id="inicio" aria-labelledby="hero-h">
-  <figure class="hero-photo photo" data-slot="hero" data-alt="Piscina de la finca entre palmas, con las montañas al fondo">
-    <img src="img/piscina-palmas-1440.webp" srcset="img/piscina-palmas-960.webp 960w, img/piscina-palmas-1440.webp 1200w" sizes="100vw" width="1200" height="1600" alt="Piscina de la finca entre palmas, con las montañas al fondo" fetchpriority="high">
-  </figure>
+  <div class="slides" data-slides aria-roledescription="carrusel" aria-label="Fotos de la finca">
+    <figure class="slide is-on" data-slot="hero-1" data-es="La piscina" data-en="The pool"><img src="img/piscina-palmas-1440.webp" srcset="img/piscina-palmas-960.webp 960w, img/piscina-palmas-1440.webp 1200w" sizes="100vw" width="1200" height="1600" alt="Piscina de la finca entre palmas" fetchpriority="high" style="object-position:50% 62%"></figure>
+    <figure class="slide" data-slot="hero-2" data-es="El corredor" data-en="The corridor"><img src="img/corredor-mecedoras-2-1440.webp" srcset="img/corredor-mecedoras-2-960.webp 960w, img/corredor-mecedoras-2-1440.webp 1200w" sizes="100vw" width="1200" height="1600" alt="Corredor con mecedoras rojas frente al jardín" loading="lazy" style="object-position:50% 60%"></figure>
+    <figure class="slide" data-slot="hero-3" data-es="El sendero" data-en="The path"><img src="img/sendero-arboles-1440.webp" srcset="img/sendero-arboles-960.webp 960w, img/sendero-arboles-1440.webp 1200w" sizes="100vw" width="1200" height="1600" alt="Sendero entre árboles hacia la casa" loading="lazy"></figure>
+    <figure class="slide" data-slot="hero-4" data-es="La glorieta" data-en="The gazebo"><img src="img/glorieta-vista-1440.webp" srcset="img/glorieta-vista-960.webp 960w, img/glorieta-vista-1440.webp 1200w" sizes="100vw" width="1200" height="1600" alt="Mesa bajo la glorieta en medio del prado" loading="lazy"></figure>
+    <figure class="slide" data-slot="hero-5" data-es="El comedor de la piscina" data-en="Poolside dining"><img src="img/kiosko-comedor-piscina-1440.webp" srcset="img/kiosko-comedor-piscina-960.webp 960w, img/kiosko-comedor-piscina-1440.webp 1200w" sizes="100vw" width="1200" height="1600" alt="Comedor techado junto a la piscina con las montañas al fondo" loading="lazy"></figure>
+    <figure class="slide" data-slot="hero-6" data-es="Las hamacas" data-en="The hammocks"><img src="img/hamacas-1440.webp" srcset="img/hamacas-960.webp 960w, img/hamacas-1440.webp 1200w" sizes="100vw" width="1200" height="1600" alt="Hamacas colgadas en el corredor" loading="lazy"></figure>
+  </div>
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="container hero-body">
     <div class="hero-text">
-      <h1 id="hero-h" data-i18n="hero.h">Toda la finca, solo para tu grupo.</h1>
-      <p class="lead" data-i18n="hero.lead">Casa de hacienda con piscina y prado, a 10 km de Pereira.</p>
+      <h1 id="hero-h" data-i18n="hero.h">Deja el ruido en la ciudad.</h1>
+      <p class="lead" data-i18n="hero.lead">Antigua finca cafetera a 10 km de Pereira, solo para tu grupo.</p>
+      <a class="btn btn--primary hero-cta" href="#reservar" data-i18n="cta.book">Reservar</a>
     </div>
-    <div class="booking" data-booking="hero">
+    <div class="slide-ctl">
+      <p class="slide-name caption" aria-live="polite">La piscina</p>
+      <div class="slide-dots" role="group" aria-label="Fotos"></div>
+      <button type="button" class="slide-pause" aria-label="Pausar fotos"><span class="ico ico--pause" aria-hidden="true"></span></button>
+    </div>
+    <div class="booking booking--bar" data-booking="bar">
       <a class="btn btn--primary" href="https://wa.me/message/RD2JR42HZDJHG1">Reservar por WhatsApp</a>
     </div>
   </div>
 </section>
 
+<section class="escape" id="finca" aria-labelledby="es-h">
+  <div class="container escape-grid">
+    <h2 id="es-h" class="statement" data-reveal data-i18n="es.h">Despiertas con pájaros, nadas entre palmas y cierras el día con un café que viste crecer.</h2>
+    <figure class="photo escape-photo" data-slot="escape" data-reveal><img loading="lazy" src="img/hamacas-960.webp" srcset="img/hamacas-480.webp 480w, img/hamacas-960.webp 960w" sizes="(min-width: 60rem) 34vw, 100vw" width="960" height="1280" alt="Hamacas en el corredor de la casa"></figure>
+  </div>
+</section>
+
+<section class="cafe" id="cafe" aria-labelledby="cf-h">
+  <div class="container">
+    <div class="cafe-head" data-reveal>
+      <h2 id="cf-h" data-i18n="cf.h">Del cafetal a la taza</h2>
+      <p class="lead" data-i18n="cf.lead">Hacienda Mónaco fue finca cafetera. En el recorrido te mostramos cómo se hace el café.</p>
+    </div>
+    <div class="story">
+      <div class="story-stage" aria-hidden="true">
+        <figure class="photo story-img is-on" data-slot="cafe-1"><img loading="lazy" src="img/x-cafe-cerezas-960.webp" srcset="img/x-cafe-cerezas-480.webp 480w, img/x-cafe-cerezas-960.webp 960w" sizes="45vw" width="960" height="1022" alt=""></figure>
+        <figure class="photo story-img" data-slot="cafe-2"><img loading="lazy" src="img/x-cafe-recoleccion-960.webp" srcset="img/x-cafe-recoleccion-480.webp 480w, img/x-cafe-recoleccion-960.webp 960w" sizes="45vw" width="960" height="1275" alt=""></figure>
+        <figure class="photo story-img" data-slot="cafe-3"><img loading="lazy" src="img/x-cafe-tostado-960.webp" srcset="img/x-cafe-tostado-480.webp 480w, img/x-cafe-tostado-960.webp 960w, img/x-cafe-tostado-1440.webp 1440w" sizes="45vw" width="1440" height="960" alt=""></figure>
+        <figure class="photo story-img" data-slot="cafe-4"><img loading="lazy" src="img/kiosko-comedor-piscina-960.webp" srcset="img/kiosko-comedor-piscina-480.webp 480w, img/kiosko-comedor-piscina-960.webp 960w" sizes="45vw" width="960" height="1280" alt=""></figure>
+      </div>
+      <ol class="story-steps">
+        <li class="step is-on" data-step-i="0">
+          <figure class="photo step-photo"><img loading="lazy" src="img/x-cafe-cerezas-960.webp" width="960" height="1022" alt="Cerezas de café verdes y rojas en la rama"></figure>
+          <h3 data-i18n="cf.s1">La mata</h3>
+          <p data-i18n="cf.p1">El café nace como una cereza que madura de verde a rojo.</p>
+        </li>
+        <li class="step" data-step-i="1">
+          <figure class="photo step-photo"><img loading="lazy" src="img/x-cafe-recoleccion-960.webp" width="960" height="1275" alt="Mano recogiendo cerezas de café maduras"></figure>
+          <h3 data-i18n="cf.s2">La cosecha</h3>
+          <p data-i18n="cf.p2">Los recolectores escogen a mano solo las cerezas maduras.</p>
+        </li>
+        <li class="step" data-step-i="2">
+          <figure class="photo step-photo"><img loading="lazy" src="img/x-cafe-tostado-960.webp" width="960" height="640" alt="Granos de café tostado"></figure>
+          <h3 data-i18n="cf.s3">El tostado</h3>
+          <p data-i18n="cf.p3">El grano seco pasa por el fuego y toma su color y su aroma.</p>
+        </li>
+        <li class="step" data-step-i="3">
+          <figure class="photo step-photo"><img loading="lazy" src="img/kiosko-comedor-piscina-960.webp" width="960" height="1280" alt="Comedor junto a la piscina con las montañas al fondo"></figure>
+          <h3 data-i18n="cf.s4">La taza</h3>
+          <p data-i18n="cf.p4">Y al final, un tinto en el corredor mirando las montañas.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="naturaleza" id="naturaleza" aria-labelledby="nt-h">
+  <div class="container nature-grid">
+    <div class="nature-text" data-reveal>
+      <h2 id="nt-h" data-i18n="nt.h">Flores y aves del Eje Cafetero</h2>
+      <p class="lead" data-i18n="nt.lead">Caminamos contigo por el jardín y te mostramos las flores tropicales y las aves que llegan a buscarlas.</p>
+    </div>
+    <figure class="n-colibri" data-reveal><div class="photo" data-slot="colibri"><img loading="lazy" src="img/x-colibri-960.webp" srcset="img/x-colibri-480.webp 480w, img/x-colibri-960.webp 960w" sizes="(min-width: 60rem) 55vw, 100vw" width="960" height="640" alt="Colibrí posado en una flor de heliconia"></div><figcaption class="caption" data-i18n="nt.c1">Colibrí</figcaption></figure>
+    <figure class="n-heliconia" data-reveal><div class="photo" data-slot="heliconia"><img loading="lazy" src="img/x-heliconia-960.webp" srcset="img/x-heliconia-480.webp 480w, img/x-heliconia-960.webp 960w" sizes="(min-width: 60rem) 32vw, 100vw" width="960" height="1280" alt="Heliconia roja y amarilla colgando entre hojas grandes"></div><figcaption class="caption" data-i18n="nt.c2">Heliconia</figcaption></figure>
+    <figure class="n-tucan" data-reveal><div class="photo" data-slot="tucan"><img loading="lazy" src="img/x-tucancito-1440.webp" srcset="img/x-tucancito-960.webp 960w, img/x-tucancito-1440.webp 1440w" sizes="(min-width: 60rem) 55vw, 100vw" width="1440" height="1088" alt="Tucancito verde posado en una rama"></div><figcaption class="caption" data-i18n="nt.c3">Tucancito</figcaption></figure>
+  </div>
+</section>
+
 <section class="index-sec" id="casa" aria-labelledby="idx-h">
   <div class="container index-grid">
-    <div class="index-side">
+    <div class="index-side" data-reveal>
       <h2 id="idx-h" data-i18n="idx.h">Lo que hay en la casa</h2>
-      <figure class="photo index-photo" data-slot="corredor" data-alt="Corredor con mecedoras rojas que da al jardín y la piscina">
+      <figure class="photo index-photo" data-slot="corredor">
         <img loading="lazy" src="img/corredor-mecedoras-2-960.webp" srcset="img/corredor-mecedoras-2-480.webp 480w, img/corredor-mecedoras-2-960.webp 960w" sizes="(min-width: 60rem) 40vw, 100vw" width="960" height="1280" alt="Corredor con mecedoras rojas que da al jardín y la piscina">
       </figure>
-      <p class="caption" data-i18n="bleed.cap">El corredor de las mecedoras mira al jardín y a la piscina.</p>
       <button type="button" class="btn btn--secondary btn--sm" data-gallery><span class="ico ico--images" aria-hidden="true"></span><span data-i18n="cta.fotos">Ver las 34 fotos</span></button>
     </div>
     <ul class="index" id="spaces"></ul>
@@ -103,11 +173,11 @@
         <div class="panel-split panel-split--photo">
           <div class="panel-text">
             <h3 data-i18n="pas.h">Un día de piscina y prado</h3>
-            <p data-i18n="pas.p">Llega en la mañana, nada, almuerza en el comedor techado junto a la piscina y vuelve a Pereira en la tarde.</p>
+            <p data-i18n="pas.p">Llega en la mañana, nada, almuerza junto a la piscina y vuelve a Pereira en la tarde.</p>
             <dl class="facts" data-facts="pasadia"></dl>
             <a class="btn btn--secondary" href="#reservar" data-pick="pasadia" data-i18n="cta.book">Reservar</a>
           </div>
-          <figure class="photo panel-photo" data-slot="pasadia"><img loading="lazy" src="img/kiosko-comedor-piscina-960.webp" srcset="img/kiosko-comedor-piscina-480.webp 480w, img/kiosko-comedor-piscina-960.webp 960w, img/kiosko-comedor-piscina-1440.webp 1200w" sizes="(min-width: 60rem) 50vw, 100vw" width="1200" height="1600" alt="Comedor techado junto a la piscina, con las montañas al fondo"></figure>
+          <figure class="photo panel-photo" data-slot="pasadia"><img loading="lazy" src="img/piscina-casa-960.webp" srcset="img/piscina-casa-480.webp 480w, img/piscina-casa-960.webp 960w, img/piscina-casa-1440.webp 1200w" sizes="(min-width: 60rem) 50vw, 100vw" width="1200" height="1600" alt="La piscina frente a la casa de la finca"></figure>
         </div>
       </section>
 
@@ -115,7 +185,7 @@
         <div class="panel-split panel-split--photo">
           <div class="panel-text">
             <h3 data-i18n="ev.h">Bodas, cumpleaños y empresa</h3>
-            <p data-i18n="ev.p">El patio cubierto aguanta la lluvia, el prado recibe la ceremonia y el corredor la fiesta. Dinos la fecha y cuántos invitados esperas.</p>
+            <p data-i18n="ev.p">El patio cubierto aguanta la lluvia, el prado recibe la ceremonia y el corredor la fiesta.</p>
             <dl class="facts" data-facts="evento"></dl>
             <a class="btn btn--secondary" href="#reservar" data-pick="evento" data-i18n="cta.quote">Cotizar evento</a>
           </div>
@@ -164,6 +234,7 @@
       </nav>
       <p class="legal">© 2026 Hacienda Mónaco</p>
     </div>
+    <p class="credits"><span data-i18n="foot.credits">Fotos de café, flores y aves:</span> <a href="https://commons.wikimedia.org/wiki/File:Ripe_coffee_berries.JPG" target="_blank" rel="noopener">Erinamukuta</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Picking_ripe_coffee_berries,_in_Kuria_east_Kenya.jpg" target="_blank" rel="noopener">Elite Jac</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans_on_the_surface._01.jpg" target="_blank" rel="noopener">A S M Jobaer</a> (CC BY-SA 4.0), <a href="https://stocksnap.io/photo/hummingbird-flower-MFBPTZILVV" target="_blank" rel="noopener">Matt Bango</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Heliconia_rostrata,_Osaka,_Japan_-_20080614-01.jpg" target="_blank" rel="noopener">KENPEI</a> (CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Crimson-rumped_toucanet_(Aulacorhynchus_haematopygus_sexnotatus)_Paz_de_las_Aves.jpg" target="_blank" rel="noopener">Charles J. Sharp</a> (CC BY-SA 4.0)</p>
   </div>
 </footer>
 
@@ -171,6 +242,29 @@
   <a class="btn btn--primary" href="#reservar" data-i18n="cta.book">Reservar</a>
   <a class="btn btn--secondary wa-link" href="https://wa.me/message/RD2JR42HZDJHG1" target="_blank" rel="noopener"><span class="ico ico--wa" aria-hidden="true"></span>WhatsApp</a>
 </div>
+
+<dialog class="menu" id="menu" aria-labelledby="menu-h">
+  <div class="menu-body">
+    <div class="menu-top">
+      <p class="wordmark" id="menu-h">Hacienda Mónaco</p>
+      <button type="button" class="lb-btn menu-close" aria-label="Cerrar menú"><span class="ico ico--x" aria-hidden="true"></span></button>
+    </div>
+    <nav class="menu-links" aria-label="Menú">
+      <a href="#finca" data-i18n="nav.finca">La finca</a>
+      <a href="#cafe" data-i18n="nav.cafe">El café</a>
+      <a href="#naturaleza" data-i18n="nav.naturaleza">Flores y aves</a>
+      <a href="#casa" data-i18n="nav.casa">La casa</a>
+      <a href="#planes" data-i18n="nav.planes">Planes</a>
+      <a href="#llegar" data-i18n="nav.llegar">Cómo llegar</a>
+      <button type="button" class="link-btn" data-gallery data-i18n="nav.fotos">Fotos</button>
+    </nav>
+    <div class="menu-foot">
+      <a class="btn btn--primary" href="#reservar" data-i18n="cta.book">Reservar</a>
+      <a class="btn btn--secondary wa-link" href="https://wa.me/message/RD2JR42HZDJHG1" target="_blank" rel="noopener"><span class="ico ico--wa" aria-hidden="true"></span>WhatsApp</a>
+    </div>
+  </div>
+  <figure class="photo menu-photo"><img loading="lazy" src="img/sendero-arboles-960.webp" width="960" height="1280" alt=""></figure>
+</dialog>
 
 <dialog class="lightbox" id="lightbox" aria-label="Fotos de la finca">
   <button type="button" class="lb-btn lb-close" aria-label="Cerrar"><span class="ico ico--x" aria-hidden="true"></span></button>
