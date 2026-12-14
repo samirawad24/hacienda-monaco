@@ -35,7 +35,7 @@ a { color: inherit; }
 .after p { margin-top: 24px; max-width: 52ch; font-size: 1.25rem; color: var(--ink-2); }
 
 .switch { position: fixed; right: 20px; top: 84px; z-index: 60; display: flex; gap: 4px; padding: 4px; background: var(--ink); border-radius: 999px; }
-.switch a { padding: 10px 18px; border-radius: 999px; color: var(--chalk); text-decoration: none; font-size: 0.875rem; font-weight: 600; }
+.switch a { padding: 10px 14px; border-radius: 999px; color: var(--chalk); text-decoration: none; font-size: 0.875rem; font-weight: 600; }
 .switch a[aria-current] { background: var(--chalk); color: var(--ink); }
 
 @media (max-width: 60rem) {
@@ -43,4 +43,4 @@ a { color: inherit; }
   .book { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .book .btn { grid-column: 1 / -1; }
 }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html:not(.force) * { animation: none !important; transition: none !important; } }

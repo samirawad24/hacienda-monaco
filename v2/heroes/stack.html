@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hero D: fotos · Hacienda Mónaco</title>
+<link rel="preload" href="../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(/anim/.test(location.search))document.documentElement.classList.add("force")</script>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+body { timeline-scope: --stack; }
+.nav { color: var(--ink); }
+.stack { height: 300vh; view-timeline: --stack block; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: clip; display: grid; place-items: center; }
+.main { position: absolute; inset: 0; overflow: hidden; background: var(--ink); transform: scale(0.26, 0.36); border-radius: 18px; z-index: 1; }
+.main img { width: 100%; height: 100%; object-fit: cover; }
+.main::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in oklab, var(--night) 45%, transparent) 0%, transparent 20%, transparent 45%, color-mix(in oklab, var(--night) 72%, transparent)); opacity: 0; }
+.card { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: clamp(120px, 15vw, 230px); aspect-ratio: 3 / 4; overflow: hidden; border-radius: 10px; background: var(--ink); box-shadow: 0 30px 60px -30px color-mix(in oklab, var(--ink) 60%, transparent); transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+.card img { width: 100%; height: 100%; object-fit: cover; }
+.card figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 12px 10px; font-size: 0.875rem; font-weight: 600; color: var(--chalk); background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--night) 70%, transparent)); }
+.c1 { --x: -34vw; --y: -20vh; --r: -6deg; }
+.c2 { --x: 33vw; --y: -22vh; --r: 5deg; }
+.c3 { --x: -30vw; --y: 22vh; --r: 4deg; }
+.c4 { --x: 31vw; --y: 20vh; --r: -4deg; }
+.c5 { --x: -12vw; --y: 32vh; --r: -2deg; width: clamp(100px, 11vw, 170px); }
+.name { position: relative; z-index: 2; display: grid; justify-items: center; text-align: center; line-height: 0.8; color: var(--ink); pointer-events: none; }
+.name small { font-size: clamp(1.2rem, 2.4vw, 2.2rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.3em; }
+.name span { font-size: clamp(5rem, 17vw, 16rem); font-weight: 700; letter-spacing: -0.065em; }
+.end { position: absolute; z-index: 3; left: 0; right: 0; bottom: 32px; display: grid; gap: 20px; opacity: 0; }
+.end p { color: var(--chalk); font-size: clamp(1.25rem, 2vw, 1.75rem); max-width: 30ch; letter-spacing: -0.02em; }
+
+@supports (animation-timeline: view()) {
+  .main, .main::after, .card, .name, .end, .nav .wordmark, .nav .links { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --stack; }
+  .card { animation-name: gather; animation-range: contain 0% contain 40%; }
+  .c2 { animation-range: contain 4% contain 42%; } .c3 { animation-range: contain 8% contain 44%; } .c4 { animation-range: contain 12% contain 46%; } .c5 { animation-range: contain 14% contain 46%; }
+  .main { animation-name: grow; animation-range: contain 30% contain 72%; }
+  .main::after { animation-name: fadein; animation-range: contain 50% contain 72%; }
+  .name { animation-name: name; animation-range: contain 30% contain 72%; }
+  .end { animation-name: rise; animation-range: contain 62% contain 84%; }
+  .nav .wordmark, .nav .links { animation-name: navlight; animation-range: contain 45% contain 62%; }
+  @keyframes gather { 80% { opacity: 1; } to { transform: translate(0, 0) rotate(0) scale(1.1); opacity: 0; } }
+  @keyframes grow { to { transform: none; border-radius: 0; } }
+  @keyframes fadein { to { opacity: 1; } }
+  @keyframes name { 50% { color: var(--chalk); } to { color: var(--chalk); transform: translateY(-14svh) scale(0.9); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  @keyframes navlight { to { color: var(--chalk); } }
+}
+@supports not (animation-timeline: view()) {
+  .stack { height: auto; } .card { display: none; } .main { transform: none; border-radius: 0; } .main::after, .end { opacity: 1; }
+  .name { color: var(--chalk); transform: translateY(-14svh); } .nav .wordmark, .nav .links { color: var(--chalk); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.force) .stack { height: auto; }
+  html:not(.force) .card { display: none; }
+  html:not(.force) .main { transform: none; border-radius: 0; }
+  html:not(.force) .main::after, html:not(.force) .end { opacity: 1; }
+  html:not(.force) .name { color: var(--chalk); transform: translateY(-14svh); }
+  html:not(.force) .nav .wordmark, html:not(.force) .nav .links { color: var(--chalk); }
+}
+@media (max-width: 60rem) {
+  .main { transform: scale(0.5, 0.3); }
+  .name span { font-size: 24vw; }
+  .c1 { --x: -26vw; --y: -27vh; } .c2 { --x: 26vw; --y: -25vh; } .c3 { --x: -26vw; --y: 26vh; } .c4 { --x: 26vw; --y: 25vh; } .c5 { display: none; }
+  .card { width: 34vw; }
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-row">
+  <a class="wordmark" href="#">Hacienda Mónaco</a>
+  <nav class="links" aria-label="Principal"><a href="#">Alojamiento</a><a href="#">Experiencias</a><a href="#">Eventos</a><a href="#">Galería</a><a href="#">Nosotros</a></nav>
+  <a class="btn" href="#">Reservar</a>
+</div></header>
+<main>
+<section class="stack" aria-labelledby="h">
+  <div class="stage">
+    <figure class="card c1"><img src="../img/m-aves-480.webp" alt="Avistamiento de aves en el prado"><figcaption>Aves</figcaption></figure>
+    <figure class="card c2"><img src="../img/m-museo-480.webp" alt="Máquinas antiguas del Museo del Café"><figcaption>Museo del Café</figcaption></figure>
+    <figure class="card c3"><img src="../img/m-eventos-480.webp" alt="Evento bajo luces colgantes"><figcaption>Eventos</figcaption></figure>
+    <figure class="card c4"><img src="../img/habitacion-king-480.webp" alt="Habitación con cama doble"><figcaption>Habitaciones</figcaption></figure>
+    <figure class="card c5"><img src="../img/hamacas-480.webp" alt="Hamacas en el corredor"><figcaption>Hamacas</figcaption></figure>
+    <div class="main" aria-hidden="true"><img src="../img/m-casa-piscina-1600.webp" alt=""></div>
+    <h1 id="h" class="name"><small>Hacienda</small><span>Mónaco</span></h1>
+    <div class="end wrap">
+      <p>Una finca cafetera a 10 km de Pereira, toda para tu grupo.</p>
+      <div class="book">
+        <label>Plan<span class="fake">Finca completa</span></label>
+        <label>Llegada<span class="fake">vie, 15 ene</span></label>
+        <label>Salida<span class="fake">dom, 17 ene</span></label>
+        <label>Personas<span class="fake">12</span></label>
+        <a class="btn" href="#">Reservar por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="after"><h2>Una finca cafetera de más de 100 años.</h2><p>Aquí sigue la página: quiénes somos, alojamiento, experiencias, eventos, galería y reservas.</p></section>
+</main>
+<nav class="switch" aria-label="Opciones de portada"><a href="zoom.html">A: Zoom</a><a href="arch.html">B: Arco</a><a href="letters.html">C: Letras</a><a href="stack.html" aria-current="page">D: Fotos</a></nav>
+</body>
+</html>

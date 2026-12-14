@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hero C: letras · Hacienda Mónaco</title>
+<link rel="preload" href="../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(/anim/.test(location.search))document.documentElement.classList.add("force")</script>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+body { timeline-scope: --fly; }
+.nav { color: var(--ink); }
+.fly { height: 320vh; view-timeline: --fly block; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.photos { position: absolute; inset: 0; background: var(--ink); }
+.photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.6s var(--ease); }
+.photos img.on { opacity: 1; }
+.photos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in oklab, var(--night) 45%, transparent) 0%, transparent 20%, transparent 45%, color-mix(in oklab, var(--night) 72%, transparent)); }
+.cut { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: var(--ox, 50%) var(--oy, 50%); will-change: transform; }
+.cut text { font-family: var(--font); font-weight: 700; letter-spacing: -14px; }
+.top, .hint { position: absolute; left: 0; right: 0; text-align: center; color: var(--ink); z-index: 2; }
+.top { top: calc(50% - min(19vw, 210px)); font-size: clamp(1.2rem, 2.4vw, 2.2rem); font-weight: 700; letter-spacing: -0.02em; }
+.hint { top: calc(50% + min(14vw, 150px)); font-size: 1rem; color: var(--ink-2); }
+.end { position: absolute; z-index: 3; left: 0; right: 0; bottom: 32px; display: grid; gap: 20px; opacity: 0; }
+.end h1 { color: var(--chalk); display: grid; line-height: 0.85; letter-spacing: -0.05em; }
+.end h1 small { font-size: clamp(1.1rem, 1.8vw, 1.6rem); letter-spacing: -0.02em; margin-bottom: 0.3em; }
+.end h1 span { font-size: clamp(3.4rem, 8vw, 7.5rem); }
+.end p { color: var(--chalk); font-size: clamp(1.2rem, 1.8vw, 1.6rem); max-width: 30ch; letter-spacing: -0.02em; }
+
+@supports (animation-timeline: view()) {
+  .cut, .top, .hint, .end, .nav .wordmark, .nav .links { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --fly; }
+  .cut { animation-name: through; animation-range: contain 5% contain 60%; animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.5); }
+  .top, .hint { animation-name: away; animation-range: contain 0% contain 15%; }
+  .end { animation-name: rise; animation-range: contain 58% contain 80%; }
+  .nav .wordmark, .nav .links { animation-name: navlight; animation-range: contain 30% contain 50%; }
+  @keyframes through { 85% { opacity: 1; } to { transform: scale(60); opacity: 0; } }
+  @keyframes away { to { opacity: 0; transform: translateY(-20px); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  @keyframes navlight { to { color: var(--chalk); } }
+}
+@supports not (animation-timeline: view()) {
+  .fly { height: auto; } .cut, .top, .hint { display: none; } .end { opacity: 1; } .nav .wordmark, .nav .links { color: var(--chalk); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.force) .fly { height: auto; }
+  html:not(.force) .cut, html:not(.force) .top, html:not(.force) .hint { display: none; }
+  html:not(.force) .end { opacity: 1; }
+  html:not(.force) .nav .wordmark, html:not(.force) .nav .links { color: var(--chalk); }
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-row">
+  <a class="wordmark" href="#">Hacienda Mónaco</a>
+  <nav class="links" aria-label="Principal"><a href="#">Alojamiento</a><a href="#">Experiencias</a><a href="#">Eventos</a><a href="#">Galería</a><a href="#">Nosotros</a></nav>
+  <a class="btn" href="#">Reservar</a>
+</div></header>
+<main>
+<section class="fly" aria-labelledby="h">
+  <div class="stage">
+    <div class="photos" aria-hidden="true">
+      <img class="on" src="../img/m-casa-piscina-1600.webp" alt="">
+      <img src="../img/piscina-palmas-1440.webp" alt="" style="object-position:50% 62%">
+      <img src="../img/m-aves-960.webp" alt="" style="object-position:50% 40%">
+      <img src="../img/glorieta-vista-1440.webp" alt="">
+    </div>
+    <svg class="cut" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs><mask id="word"><rect x="-6000" y="-6000" width="13000" height="13000" fill="#fff"/><text x="500" y="278" text-anchor="middle" font-size="236" fill="#000">MÓNACO</text></mask></defs>
+      <rect x="-6000" y="-6000" width="13000" height="13000" fill="#e7ece3" mask="url(#word)"/>
+      <text x="500" y="278" text-anchor="middle" font-size="236" opacity="0">M<tspan id="o">Ó</tspan>NACO</text>
+    </svg>
+    <p class="top" aria-hidden="true">Hacienda</p>
+    <p class="hint">Antigua finca cafetera, a 10 km de Pereira</p>
+    <div class="end wrap">
+      <h1 id="h"><small>Hacienda</small><span>Mónaco</span></h1>
+      <p>Una finca cafetera a 10 km de Pereira, toda para tu grupo.</p>
+      <div class="book">
+        <label>Plan<span class="fake">Finca completa</span></label>
+        <label>Llegada<span class="fake">vie, 15 ene</span></label>
+        <label>Salida<span class="fake">dom, 17 ene</span></label>
+        <label>Personas<span class="fake">12</span></label>
+        <a class="btn" href="#">Reservar por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="after"><h2>Una finca cafetera de más de 100 años.</h2><p>Aquí sigue la página: quiénes somos, alojamiento, experiencias, eventos, galería y reservas.</p></section>
+</main>
+<nav class="switch" aria-label="Opciones de portada"><a href="zoom.html">A: Zoom</a><a href="arch.html">B: Arco</a><a href="letters.html" aria-current="page">C: Letras</a><a href="stack.html">D: Fotos</a></nav>
+<script>
+const anim=document.documentElement.classList.contains('force')||(document.documentElement.classList.contains('force')||!matchMedia('(prefers-reduced-motion: reduce)').matches);
+const imgs=[...document.querySelectorAll('.photos img')];let i=0;
+if(anim)setInterval(()=>{imgs[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on')},5000);
+/* fly into the left stroke of the Ó so the photo fills the screen */
+const cut=document.querySelector('.cut'),o=document.getElementById('o');
+function aim(){const a=o.getBoundingClientRect(),c=cut.getBoundingClientRect();if(!a.width)return;cut.style.setProperty('--ox',(a.left-c.left+a.width*0.13)+'px');cut.style.setProperty('--oy',(a.top-c.top+a.height*0.66)+'px');}
+document.fonts.ready.then(aim);addEventListener('resize',aim);
+</script>
+</body>
+</html>
