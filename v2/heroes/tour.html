@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hero E: recorrido 3D · Hacienda Mónaco</title>
+<link rel="preload" href="../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(/anim/.test(location.search))document.documentElement.classList.add("force")</script>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+.nav { color: var(--ink); transition: color 0.6s var(--ease); }
+body.dark .nav { color: var(--chalk); }
+.tour { height: 900vh; position: relative; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: clip; background: var(--dawn); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity 1.2s var(--ease), transform 2.4s var(--ease); }
+.fallback.on, .no3d .fallback { opacity: 1; transform: none; }
+.low { position: absolute; inset: auto 0 0; height: 55%; pointer-events: none; background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--night) 62%, transparent)); opacity: 0; transition: opacity 0.6s var(--ease); }
+.low.on { opacity: 1; }
+.no3d .tour { height: auto; }
+
+.open { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; pointer-events: none; color: var(--ink); transition: opacity 0.5s var(--ease), transform 0.8s var(--ease); }
+.open h1 { display: grid; line-height: 0.82; }
+.open small { font-size: clamp(1.2rem, 2.4vw, 2.2rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.3em; }
+.open span { font-size: clamp(5rem, 19vw, 17rem); font-weight: 700; letter-spacing: -0.065em; }
+.open p { margin-top: 28px; font-size: 1.0625rem; color: var(--ink-2); }
+.open.gone { opacity: 0; transform: translateY(-40px); }
+
+.chap { position: absolute; left: var(--pad); bottom: 40px; max-width: 26rem; color: var(--chalk); pointer-events: none; }
+.chap h2 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1; letter-spacing: -0.04em; }
+.chap p { margin-top: 12px; font-size: 1.125rem; color: var(--chalk); max-width: 32ch; }
+.chap > div { opacity: 0; transform: translateY(24px); transition: opacity 0.6s var(--ease), transform 0.8s var(--ease); position: absolute; bottom: 0; left: 0; width: 26rem; max-width: calc(100vw - 2 * var(--pad)); }
+.chap > div.on { opacity: 1; transform: none; }
+
+.trail { position: absolute; right: var(--pad); bottom: 40px; display: grid; gap: 8px; font-size: 0.9375rem; color: var(--chalk); text-align: right; }
+.trail li { list-style: none; opacity: 0.7; transition: opacity 0.4s var(--ease), color 0.4s var(--ease); }
+.trail li.on { opacity: 1; font-weight: 700; }
+.trail ol { margin: 0; padding: 0; display: grid; gap: 8px; }
+
+.end { position: absolute; left: 0; right: 0; bottom: 32px; display: grid; gap: 20px; opacity: 0; transform: translateY(40px); transition: opacity 0.7s var(--ease), transform 0.9s var(--ease); pointer-events: none; }
+.end.on { opacity: 1; transform: none; pointer-events: auto; }
+.end h2 { font-size: clamp(3rem, 9vw, 8rem); line-height: 0.85; letter-spacing: -0.06em; color: var(--chalk); }
+.end p { color: var(--chalk); font-size: clamp(1.25rem, 2vw, 1.75rem); max-width: 30ch; letter-spacing: -0.02em; }
+.no3d .end { opacity: 1; transform: none; pointer-events: auto; }
+.no3d .open, .no3d .chap, .no3d .trail { display: none; }
+.shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 40%, color-mix(in oklab, var(--night) 70%, transparent)); opacity: 0; transition: opacity 0.8s var(--ease); }
+.shade.on, .no3d .shade { opacity: 1; }
+
+@media (max-width: 60rem) {
+  .trail { display: none; }
+  .chap { bottom: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.force) .open, html:not(.force) .chap > div, html:not(.force) .end, html:not(.force) .shade { transition: none; }
+}
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-row">
+  <a class="wordmark" href="#">Hacienda Mónaco</a>
+  <nav class="links" aria-label="Principal"><a href="#">Alojamiento</a><a href="#">Experiencias</a><a href="#">Eventos</a><a href="#">Galería</a><a href="#">Nosotros</a></nav>
+  <a class="btn" href="#">Reservar</a>
+</div></header>
+<main>
+<section class="tour" aria-labelledby="h">
+  <div class="stage">
+    <img class="fallback" src="../img/m-casa-piscina-1600.webp" alt="La casa de Hacienda Mónaco con la piscina al frente">
+    <div class="low"></div>
+    <div class="shade"></div>
+    <div class="open">
+      <h1 id="h"><small>Hacienda</small><span>Mónaco</span></h1>
+      <p>Baja para recorrer la finca</p>
+    </div>
+    <div class="chap" aria-live="polite">
+      <div><h2>Al amanecer, las aves.</h2><p>Colibríes y tucanes llegan al jardín antes del desayuno.</p></div>
+      <div><h2>En la mañana, el café.</h2><p>Del grano en la mata a la taza, en el museo de la finca.</p></div>
+      <div><h2>Al mediodía, la piscina.</h2><p>Almuerzo en el kiosko, entre palmas y guaduas.</p></div>
+      <div><h2>En la tarde, al río.</h2><p>Un sendero entre árboles y hamacas en el corredor.</p></div>
+      <div><h2>De noche, la fiesta.</h2><p>Bodas y celebraciones bajo la glorieta.</p></div>
+    </div>
+    <nav class="trail" aria-label="Recorrido"><ol><li>Aves</li><li>Café</li><li>Piscina</li><li>Río</li><li>Fiesta</li><li>La casa</li></ol></nav>
+    <div class="end wrap">
+      <h2>Y a dormir en la casa.</h2>
+      <p>Una finca cafetera a 10 km de Pereira, toda para tu grupo.</p>
+      <div class="book">
+        <label>Plan<span class="fake">Finca completa</span></label>
+        <label>Llegada<span class="fake">vie, 15 ene</span></label>
+        <label>Salida<span class="fake">dom, 17 ene</span></label>
+        <label>Personas<span class="fake">12</span></label>
+        <a class="btn" href="#">Reservar por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="after"><h2>Una finca cafetera de más de 100 años.</h2><p>Aquí sigue la página: quiénes somos, alojamiento, experiencias, eventos, galería y reservas.</p></section>
+</main>
+<nav class="switch" aria-label="Opciones de portada"><a href="zoom.html">A: Zoom</a><a href="arch.html">B: Arco</a><a href="letters.html">C: Letras</a><a href="stack.html">D: Fotos</a><a href="tour.html" aria-current="page">E: 3D</a></nav>
+
+<script type="module">
+import * as THREE from "three";
+
+const root = document.documentElement;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches && !root.classList.contains("force");
+const probe = document.createElement("canvas");
+const gl = probe.getContext("webgl2") || probe.getContext("webgl");
+if (reduce || !gl) { root.classList.add("no3d"); document.body.classList.add("dark"); throw 0; }
+
+const small = matchMedia("(max-width: 60rem)").matches;
+const stage = document.querySelector(".stage");
+const tour = document.querySelector(".tour");
+
+/* ---------- noise and ground ---------- */
+function hash(x, y) { let h = x * 374761393 + y * 668265263; h = (h ^ (h >> 13)) * 1274126177; h = h ^ (h >> 16); return (h >>> 0) / 4294967295; }
+const sm = t => t * t * (3 - 2 * t);
+function vnoise(x, y) { const xi = Math.floor(x), yi = Math.floor(y), u = sm(x - xi), v = sm(y - yi); const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; }
+function fbm(x, y, o = 4) { let s = 0, a = 0.5, f = 1; for (let i = 0; i < o; i++) { s += a * vnoise(x * f, y * f); a *= 0.5; f *= 2; } return s; }
+const ground = (x, z) => fbm(x * 0.03 + 10, z * 0.03 + 10) * 12 - 5.5 - Math.exp(-((x * 0.06) ** 2)) * 3;
+const rnd = (i, s) => vnoise(i * 12.9898 + s * 43.75, i * 78.233 + s * 11.3);
+
+/* ---------- renderer ---------- */
+const renderer = new THREE.WebGLRenderer({ antialias: !small, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+stage.prepend(renderer.domElement);
+renderer.domElement.setAttribute("aria-hidden", "true");
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(small ? 66 : 52, 1, 0.1, 400);
+scene.fog = new THREE.Fog(0xe7ece3, 30, 120);
+
+const hemi = new THREE.HemisphereLight(0xf4f1e6, 0x2a3f2e, 1.4);
+const sun = new THREE.DirectionalLight(0xfff2da, 1.6);
+sun.position.set(-40, 50, 30);
+scene.add(hemi, sun);
+
+/* sky dome: color set per moment of the day */
+const skyMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false, fog: false,
+  uniforms: { top: { value: new THREE.Color() }, bottom: { value: new THREE.Color() } },
+  vertexShader: "varying vec3 d; void main(){ d = normalize(position); vec4 p = projectionMatrix * modelViewMatrix * vec4(position,1.0); gl_Position = p.xyww; }",
+  fragmentShader: "uniform vec3 top; uniform vec3 bottom; varying vec3 d; void main(){ float h = clamp(d.y * 1.6 + 0.08, 0.0, 1.0); gl_FragColor = vec4(mix(bottom, top, pow(h, 0.7)), 1.0); }"
+});
+const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 24, 12), skyMat);
+sky.frustumCulled = false; sky.renderOrder = -1;
+scene.add(sky);
+
+/* path through the finca: gate to the house */
+const pts = [[0, 70], [3, 54], [-4, 38], [-8, 22], [-2, 8], [6, -6], [4, -20], [-4, -34], [-2, -48], [0, -60]];
+const curve = new THREE.CatmullRomCurve3(pts.map(([x, z]) => new THREE.Vector3(x, ground(x, z) + 3, z)), false, "catmullrom", 0.4);
+const nearPath = (x, z, r = 7) => { for (let t = 0; t <= 1; t += 0.025) { const p = curve.getPoint(t); if ((p.x - x) ** 2 + (p.z - z) ** 2 < r * r) return true; } return false; };
+
+/* terrain */
+{
+  const n = small ? 110 : 170;
+  const geo = new THREE.PlaneGeometry(200, 200, n, n);
+  geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position, col = new Float32Array(pos.count * 3);
+  const low = new THREE.Color(0x5f7d4a), warm = new THREE.Color(0x7d8f52), high = new THREE.Color(0x2c4a33), path = new THREE.Color(0xb59f7a), c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i), h = ground(x, z);
+    pos.setY(i, h);
+    const k = fbm(x * 0.09 + 40, z * 0.09 + 40, 3);
+    c.copy(low).lerp(warm, THREE.MathUtils.clamp(k * 1.5 - 0.3, 0, 1)).lerp(high, THREE.MathUtils.clamp((h + 3) / 9, 0, 1) * 0.8);
+    if (nearPath(x, z, 1.6)) c.lerp(path, 0.7);
+    col.set([c.r, c.g, c.b], i * 3);
+  }
+  geo.computeVertexNormals();
+  geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  scene.add(new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true })));
+}
+
+/* trees, guadua and coffee rows */
+const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s3 = new THREE.Vector3(), col = new THREE.Color();
+{
+  const count = small ? 160 : 320, spots = [];
+  for (let i = 1; spots.length < count && i < count * 30; i++) {
+    const x = (rnd(i, 1) - 0.5) * 180, z = (rnd(i, 2) - 0.5) * 180;
+    if (nearPath(x, z, 6.5)) continue;
+    spots.push([x, z, 0.7 + rnd(i, 3) * 1.5]);
+  }
+  const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.14, 0.22, 1, 5).translate(0, 0.5, 0), new THREE.MeshLambertMaterial({ color: 0x5a4530 }), spots.length);
+  const crown = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshLambertMaterial({ flatShading: true }), spots.length);
+  spots.forEach(([x, z, s], i) => {
+    const y = ground(x, z), th = 1.6 + s * 1.6;
+    m4.compose(v.set(x, y - 0.2, z), q.identity(), s3.set(s, th, s)); trunk.setMatrixAt(i, m4);
+    const cs = 1.1 + s * 0.9;
+    m4.compose(v.set(x, y + th * 0.92, z), q.identity(), s3.set(cs, cs * (0.85 + rnd(i, 4) * 0.4), cs)); crown.setMatrixAt(i, m4);
+    crown.setColorAt(i, col.setHSL(0.27 + rnd(i, 5) * 0.08, 0.38, 0.22 + rnd(i, 6) * 0.12));
+  });
+  scene.add(trunk, crown);
+
+  const gN = small ? 120 : 220, gu = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.08, 1, 4).translate(0, 0.5, 0), new THREE.MeshLambertMaterial({ color: 0x7c9645 }), gN);
+  let g = 0;
+  for (let i = 2000; g < gN && i < 2000 + gN * 40; i++) {
+    const cx = (rnd(i, 9) - 0.5) * 120, cz = (rnd(i, 10) - 0.5) * 120;
+    if (nearPath(cx, cz, 5) || ground(cx, cz) > -1) continue;
+    for (let k = 0; k < 5 && g < gN; k++) {
+      const x = cx + (rnd(i + k, 12) - 0.5) * 1.6, z = cz + (rnd(i + k, 13) - 0.5) * 1.6;
+      m4.compose(v.set(x, ground(x, z) - 0.2, z), q.setFromEuler(new THREE.Euler((rnd(i + k, 15) - 0.5) * 0.15, 0, (rnd(i + k, 16) - 0.5) * 0.15)), s3.set(1, 5 + rnd(i + k, 14) * 6, 1));
+      gu.setMatrixAt(g++, m4);
+    }
+  }
+  gu.count = g; scene.add(gu);
+
+  const rows = 10, per = 30, bush = new THREE.InstancedMesh(new THREE.SphereGeometry(0.55, 6, 5), new THREE.MeshLambertMaterial({ color: 0x24502c, flatShading: true }), rows * per);
+  let b = 0;
+  for (let r = 0; r < rows; r++) for (let k = 0; k < per; k++) {
+    const x = 14 + r * 2.2, z = 8 - k * 1.6, s = 0.75 + rnd(b, 19) * 0.5;
+    m4.compose(v.set(x, ground(x, z) + 0.3 * s, z), q.identity(), s3.set(s, s, s)); bush.setMatrixAt(b++, m4);
+  }
+  scene.add(bush);
+}
+
+/* the house at the end: white walls, red tile roof, corridor posts */
+{
+  const end = curve.getPoint(1), h = new THREE.Group();
+  const wall = new THREE.MeshLambertMaterial({ color: 0xf3f1ea }), roof = new THREE.MeshLambertMaterial({ color: 0xa63a2a }), wood = new THREE.MeshLambertMaterial({ color: 0x4a3322 });
+  const body = new THREE.Mesh(new THREE.BoxGeometry(16, 3.2, 8), wall); body.position.y = 1.6; h.add(body);
+  const r = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 7.4, 2.6, 4, 1), roof); r.scale.set(1.55, 1, 0.82); r.rotation.y = Math.PI / 4; r.position.y = 4.5; h.add(r);
+  for (let i = 0; i < 9; i++) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.22, 3, 0.22), wood); p.position.set(-8 + i * 2, 1.5, 5); h.add(p); }
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(9, 4), new THREE.MeshLambertMaterial({ color: 0x6fb2b8 })); pool.rotation.x = -Math.PI / 2; pool.position.set(0, 0.06, 9.5); h.add(pool);
+  h.position.set(end.x, ground(end.x, end.z - 16) - 0.3, end.z - 16);
+  scene.add(h);
+}
+
+/* photo stops along the walk */
+const stops = [
+  { t: 0.13, side: 1, img: ["m-aves-960", "sendero-arboles-960"] },
+  { t: 0.30, side: -1, img: ["m-museo-960", "x-cafe-cerezas-960"] },
+  { t: 0.47, side: 1, img: ["piscina-palmas-960", "kiosko-comedor-piscina-960"] },
+  { t: 0.64, side: -1, img: ["hamacas-960", "corredor-hamaca-960"] },
+  { t: 0.81, side: 1, img: ["m-eventos-960", "glorieta-960"] }
+];
+const loader = new THREE.TextureLoader(), frames = [];
+const frameMat = new THREE.MeshBasicMaterial({ color: 0xfbfcf8 });
+stops.forEach(st => {
+  const p = curve.getPoint(st.t + 0.035), tan = curve.getTangent(st.t + 0.035);
+  const right = new THREE.Vector3().crossVectors(tan, new THREE.Vector3(0, 1, 0)).normalize();
+  const g = new THREE.Group();
+  g.position.copy(p).addScaledVector(right, st.side * (small ? 3.4 : 5.8));
+  g.position.y = ground(g.position.x, g.position.z) + 2.6;
+  g.lookAt(p.x, g.position.y, p.z);
+  g.rotateY(-st.side * 0.25);
+  st.img.forEach((name, i) => {
+    const w = i ? 2.2 : 3.6, hgt = i ? 2.8 : 2.5;
+    const holder = new THREE.Group();
+    holder.position.set(i ? st.side * -2.4 : 0.6 * st.side, i ? -0.3 : 0.6, i ? 0.8 : 0);
+    const border = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.14, hgt + 0.14), frameMat); border.position.z = -0.01;
+    const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false });
+    const pic = new THREE.Mesh(new THREE.PlaneGeometry(w, hgt), mat);
+    loader.load(`../img/${name}.webp`, tex => {
+      tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+      const ia = tex.image.width / tex.image.height, fa = w / hgt;
+      if (ia > fa) { tex.repeat.set(fa / ia, 1); tex.offset.set((1 - fa / ia) / 2, 0); } else { tex.repeat.set(1, ia / fa); tex.offset.set(0, (1 - ia / fa) / 2); }
+      mat.map = tex; mat.needsUpdate = true;
+    });
+    holder.add(border, pic);
+    g.add(holder);
+  });
+  scene.add(g); frames.push(g);
+});
+
+/* fireflies for the night stretch */
+const flyGeo = new THREE.BufferGeometry(), flyN = small ? 120 : 260, fp = new Float32Array(flyN * 3);
+for (let i = 0; i < flyN; i++) { const t = 0.72 + rnd(i, 30) * 0.28, p = curve.getPoint(t); const x = p.x + (rnd(i, 31) - 0.5) * 30, z = p.z + (rnd(i, 32) - 0.5) * 30; fp.set([x, ground(x, z) + 0.6 + rnd(i, 33) * 3, z], i * 3); }
+flyGeo.setAttribute("position", new THREE.BufferAttribute(fp, 3));
+const flyMat = new THREE.PointsMaterial({ color: 0xf3e3a0, size: 0.16, transparent: true, opacity: 0, depthWrite: false });
+scene.add(new THREE.Points(flyGeo, flyMat));
+
+/* time of day keyed to progress: dawn, day, noon, afternoon, night */
+const keys = [
+  { at: 0.00, top: 0xcfdbe0, bottom: 0xf1e6d6, fog: 0xe9e6dc, hemi: 1.3, sun: 1.2, sunC: 0xffe2c0 },
+  { at: 0.40, top: 0x9fc3da, bottom: 0xe9f0ee, fog: 0xe2ebe8, hemi: 1.6, sun: 1.8, sunC: 0xfff6e8 },
+  { at: 0.62, top: 0x7b8fae, bottom: 0xf0c99a, fog: 0xe8c9a4, hemi: 1.2, sun: 1.3, sunC: 0xffc78a },
+  { at: 0.80, top: 0x0f1a24, bottom: 0x2b3442, fog: 0x1b2430, hemi: 0.3, sun: 0.15, sunC: 0x9fb4d8 },
+  { at: 1.00, top: 0x0b1218, bottom: 0x22303a, fog: 0x161f26, hemi: 0.3, sun: 0.12, sunC: 0x9fb4d8 }
+];
+const ca = new THREE.Color(), cb = new THREE.Color();
+function lerpHex(a, b, t, out) { return out.copy(ca.set(a)).lerp(cb.set(b), t); }
+function applyTime(p) {
+  let i = 0; while (i < keys.length - 2 && p > keys[i + 1].at) i++;
+  const A = keys[i], B = keys[i + 1], t = THREE.MathUtils.smoothstep(p, A.at, B.at);
+  lerpHex(A.top, B.top, t, skyMat.uniforms.top.value);
+  lerpHex(A.bottom, B.bottom, t, skyMat.uniforms.bottom.value);
+  lerpHex(A.fog, B.fog, t, scene.fog.color);
+  lerpHex(A.sunC, B.sunC, t, sun.color);
+  hemi.intensity = THREE.MathUtils.lerp(A.hemi, B.hemi, t);
+  sun.intensity = THREE.MathUtils.lerp(A.sun, B.sun, t);
+  flyMat.opacity = THREE.MathUtils.smoothstep(p, 0.7, 0.82);
+}
+
+/* DOM chapters */
+const open = document.querySelector(".open"), chaps = [...document.querySelectorAll(".chap > div")], trail = [...document.querySelectorAll(".trail li")];
+const endEl = document.querySelector(".end"), shade = document.querySelector(".shade"), photo = document.querySelector(".fallback"), low = document.querySelector(".low");
+let shown = -2;
+function ui(p) {
+  open.classList.toggle("gone", p > 0.03);
+  let idx = -1;
+  stops.forEach((s, i) => { if (p > s.t - 0.06 && p < s.t + 0.1) idx = i; });
+  const atEnd = p > 0.93;
+  if (atEnd) idx = 5;
+  if (idx !== shown) {
+    shown = idx;
+    chaps.forEach((c, i) => c.classList.toggle("on", i === idx));
+    trail.forEach((l, i) => l.classList.toggle("on", i === idx));
+  }
+  endEl.classList.toggle("on", atEnd); shade.classList.toggle("on", atEnd); photo.classList.toggle("on", p > 0.9);
+  low.classList.toggle("on", p > 0.05 && !atEnd);
+  document.body.classList.toggle("dark", p > 0.56);
+}
+
+/* size + loop; progress read from layout each frame and eased */
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+resize(); addEventListener("resize", resize);
+let cur = 0, mx = 0, my = 0, lx = 0, ly = 0;
+addEventListener("pointermove", e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+const look = new THREE.Vector3(), ahead = new THREE.Vector3(), clock = new THREE.Clock();
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const r = tour.getBoundingClientRect(), total = tour.offsetHeight - innerHeight;
+  const target = THREE.MathUtils.clamp(-r.top / total, 0, 1);
+  cur = THREE.MathUtils.damp(cur, target, 3.4, dt);
+  lx = THREE.MathUtils.damp(lx, mx, 2, dt); ly = THREE.MathUtils.damp(ly, my, 2, dt);
+  const t = Math.min(cur, 0.999);
+  const pos = curve.getPoint(t);
+  curve.getPoint(Math.min(t + 0.035, 1), ahead);
+  /* turn toward the photos while passing a stop, then lift and look at the house */
+  let turn = 0;
+  stops.forEach(s => { const d = (t - s.t) / 0.07; turn += s.side * Math.exp(-d * d) * (small ? 0.95 : 0.8); });
+  const tan = curve.getTangent(t), right = new THREE.Vector3().crossVectors(tan, new THREE.Vector3(0, 1, 0)).normalize();
+  const lift = THREE.MathUtils.smoothstep(t, 0.88, 1) * 4;
+  camera.position.set(pos.x + right.x * lx * 0.6, pos.y + lift - ly * 0.3, pos.z + right.z * lx * 0.6);
+  ahead.addScaledVector(right, turn * 6 + lx * 1.5);
+  ahead.y += 0.8 - ly * 0.6 - lift * 0.3;
+  if (t > 0.9) { const end = curve.getPoint(1); look.lerpVectors(ahead, new THREE.Vector3(end.x, end.y, end.z - 16), THREE.MathUtils.smoothstep(t, 0.9, 1)); camera.lookAt(look); }
+  else camera.lookAt(ahead);
+  sky.position.copy(camera.position);
+  applyTime(cur); ui(cur);
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
